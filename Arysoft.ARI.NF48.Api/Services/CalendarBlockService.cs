@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using System.Web;
 
 namespace Arysoft.ARI.NF48.Api.Services
 {
@@ -28,7 +27,7 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public PagedList<CalendarBlock> Gets(CalendarBlockQueryFilters filters)
         {
-            var items = _repository.Gets();
+            var items = _repository.Query();
 
             // Filters
 
@@ -95,6 +94,9 @@ namespace Arysoft.ARI.NF48.Api.Services
                     break;
                 case CalendarBlockOrderType.BlockTypeDesc:
                     items = items.OrderByDescending(i => i.BlockType);
+                    break;
+                default:
+                    items = items.OrderByDescending(i => i.StartDate);
                     break;
             }
 
