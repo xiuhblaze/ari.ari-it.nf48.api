@@ -13,21 +13,72 @@ namespace Arysoft.ARI.NF48.Api.Repositories
     {
         // GETS
 
-        public new async Task<Audit> GetAsync(Guid id, bool asNoTracking = false)
+        public override async Task<Audit> GetAsync(Guid id, bool asNoTracking = false)
         {
-            var query = _model.AsQueryable();
+            var query = Query(); // referencias de Query(), sin colecciones
 
             if (asNoTracking)
                 query = query.AsNoTracking();
 
-            return await query
-                .Include(a => a.AuditAuditors)
-                .Include(a => a.AuditStandards)
-                .Include(a => a.AuditDocuments)
-                .Include(a => a.Notes)
-                .Include(a => a.Sites)
-                .FirstOrDefaultAsync(m => m.ID == id);
+            var audit = await query.FirstOrDefaultAsync(a => a.ID == id);
+
+            if (audit == null)
+                return null;
+
+            if (asNoTracking)
+            {
+                // Sin tracking no hay Entry(): consulta y asignación manual
+                audit.AuditAuditors = await _context.Set<AuditAuditor>()
+                    .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
+                audit.AuditStandards = await _context.Set<AuditStandard>()
+                    .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
+                audit.AuditDocuments = await _context.Set<AuditDocument>()
+                    .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
+                audit.Notes = await _context.Set<Note>()
+                    .AsNoTracking().Where(x => x.OwnerID == id).ToListAsync();
+                audit.Sites = await _context.Set<Audit>()
+                    .Where(a => a.ID == id)
+                    .SelectMany(a => a.Sites)
+                    .AsNoTracking()
+                    .ToListAsync();
+            }
+            else
+            {
+                // Con tracking, EF hace el fixup de la relación
+                var entry = _context.Entry(audit);
+                await entry.Collection(a => a.AuditAuditors).LoadAsync();
+                await entry.Collection(a => a.AuditStandards).LoadAsync();
+                await entry.Collection(a => a.AuditDocuments).LoadAsync();
+                await entry.Collection(a => a.Notes).LoadAsync();
+                await entry.Collection(a => a.Sites).LoadAsync();
+            }
+
+            return audit;
         } // GetAsync
+
+        public async Task LoadListRelationsAsync(IList<Audit> audits)
+        {
+            if (audits == null || audits.Count == 0) return;
+
+            var ids = audits.Select(a => a.ID).ToList();
+
+            await _context.Set<AuditAuditor>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
+            await _context.Set<AuditStandard>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
+            await _context.Set<AuditDocument>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
+            await _context.Set<Note>().Where(x => ids.Contains(x.OwnerID)).LoadAsync();
+            //await _context.Set<Site>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
+
+            foreach (var audit in audits)
+            {
+                var entry = _context.Entry(audit);
+                entry.Collection(a => a.AuditAuditors).IsLoaded = true;
+                entry.Collection(a => a.AuditStandards).IsLoaded = true;
+                entry.Collection(a => a.AuditDocuments).IsLoaded = true;
+                entry.Collection(a => a.Notes).IsLoaded = true;
+                //entry.Collection(a => a.Sites).IsLoaded = true;
+            }
+        } // LoadListRelationsAsync 
+
 
         public Audit GetNextAudit(Guid? ownerID, DateTime? initialDate, AuditNextAuditOwnerType owner)
         {  
@@ -304,6 +355,21 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             return await items.AnyAsync();
         } // IsAnyAuditInAuditCycleAsync
+
+        // Auditorías cuyo Status debe cambiar por fechas. Con tracking, sin colecciones.
+        public List<Audit> GetPendingStatusChange(DateTime now)
+        {
+            var today = now.Date;
+
+            return _model
+                .Where(a => a.EndDate != null
+                    && ((a.Status == AuditStatusType.Confirmed
+                            && a.StartDate <= now && a.EndDate >= today)
+                        || ((a.Status == AuditStatusType.Confirmed
+                                || a.Status == AuditStatusType.InProcess)
+                            && a.EndDate < today)))
+                .ToList();
+        } // GetPendingStatusChange
 
         // DELETES
 

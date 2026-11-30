@@ -64,6 +64,12 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                 .FirstOrDefaultAsync(m => m.ID == id);
         } // GetAsync
 
+        // Ligera, con tracking, sin colecciones: para Update/Delete
+        public async Task<T> GetBasicAsync(Guid id)
+        {
+            return await _model.FirstOrDefaultAsync(m => m.ID == id);
+        }
+
         /// <summary>
         /// Carga explícitamente una navigation property de una entidad ya
         /// rastreada por el contexto (por ejemplo, recién insertada con new,

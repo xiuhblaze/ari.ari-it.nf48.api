@@ -6,6 +6,7 @@ using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.QueryFilters;
 using Arysoft.ARI.NF48.Api.Repositories;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -24,76 +25,60 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         // METHODS
 
-        public PagedList<Audit> Gets(AuditQueryFilters filters)
+        public async Task<PagedList<Audit>> Gets(AuditQueryFilters filters)
         {
-            var items = _repository.Gets();
+            // Primero sincroniza el Status, así los filtros ven el Status real
+            SyncStatusByDate();
+
+            var items = _repository.Query();
 
             // Filters
 
-            if (filters.OrganizationID != null && filters.OrganizationID != Guid.Empty)
+            if (filters.OrganizationID.HasValue && filters.OrganizationID.Value != Guid.Empty)
             {
-                items = items
-                    .Where(e => 
-                        e.OrganizationID == filters.OrganizationID
-                    );
+                items = items.Where(e => e.OrganizationID == filters.OrganizationID.Value);
             }
 
-            if (filters.AuditCycleID != null && filters.AuditCycleID != Guid.Empty)
+            if (filters.AuditCycleID.HasValue && filters.AuditCycleID.Value != Guid.Empty)
             {
-                items = items
-                    .Where(e => e.AuditStandards
-                        .Where(asd => asd.AuditCycleID == filters.AuditCycleID)
-                        .Any()
-                    );
+                items = items.Where(e => e.AuditStandards
+                    .Any(asd => asd.AuditCycleID == filters.AuditCycleID.Value));
             }
 
-            if (filters.AuditorID != null && filters.AuditorID != Guid.Empty)
+            if (filters.AuditorID.HasValue && filters.AuditorID.Value != Guid.Empty)
             {
-                items = items
-                    .Where(e => e.AuditAuditors != null && e.AuditAuditors
-                        .Where(aa => aa.AuditorID == filters.AuditorID)
-                        .Any()
-                    );
+                items = items.Where(e => e.AuditAuditors
+                    .Any(aa => aa.AuditorID == filters.AuditorID.Value));
             }
 
-            if (filters.StandardID != null && filters.StandardID != Guid.Empty)
+            if (filters.StandardID.HasValue && filters.StandardID.Value != Guid.Empty)
             {
-                items = items
-                    .Where(e => e.AuditStandards != null && e.AuditStandards
-                        .Where(ads => ads.AuditCycle != null && ads.AuditCycle.StandardID == filters.StandardID)
-                        .Any()
-                    );
+                items = items.Where(e => e.AuditStandards
+                    .Any(ads => ads.AuditCycle.StandardID == filters.StandardID.Value));
             }
 
             if (!string.IsNullOrEmpty(filters.Text))
             {
-                filters.Text = filters.Text.ToLower().Trim();
-                items = items
-                    .Where(e =>
-                        (e.Description != null && e.Description.ToLower().Contains(filters.Text))
-                        || (e.AuditAuditors != null && e.AuditAuditors
-                            .Where(aa => aa.Auditor != null &&
-                                ((aa.Auditor.FirstName != null && aa.Auditor.FirstName.ToLower().Contains(filters.Text))
-                                || (aa.Auditor.MiddleName != null && aa.Auditor.MiddleName.ToLower().Contains(filters.Text))
-                                || (aa.Auditor.LastName != null && aa.Auditor.LastName.ToLower().Contains(filters.Text)))
-                            ).Any())
-                        || (e.AuditStandards != null && e.AuditStandards
-                            .Where(ads => ads.Standard != null && 
-                                ((ads.Standard.Name != null && ads.Standard.Name.ToLower().Contains(filters.Text))
-                                || (ads.Standard.Description != null && ads.Standard.Description.ToLower().Contains(filters.Text)))
-                            ).Any())
-                    );
+                var text = filters.Text.ToLower().Trim();
+                items = items.Where(e =>
+                    e.Description.ToLower().Contains(text)
+                    || e.AuditAuditors.Any(aa =>
+                        aa.Auditor.FirstName.ToLower().Contains(text)
+                        || aa.Auditor.MiddleName.ToLower().Contains(text)
+                        || aa.Auditor.LastName.ToLower().Contains(text))
+                    || e.AuditStandards.Any(ads =>
+                        ads.Standard.Name.ToLower().Contains(text)
+                        || ads.Standard.Description.ToLower().Contains(text)));
             }
 
-            if (filters.StartDate != null)
+            if (filters.StartDate.HasValue)
             {
-                items = items.Where(e => e.EndDate >= filters.StartDate);
+                items = items.Where(e => e.EndDate >= filters.StartDate.Value);
             }
 
-            if (filters.EndDate != null)
+            if (filters.EndDate.HasValue)
             {
-                items = items
-                    .Where(e => e.StartDate <= filters.EndDate);
+                items = items.Where(e => e.StartDate <= filters.EndDate.Value);
             }
 
             if (filters.Status != null && filters.Status != AuditStatusType.Nothing)
@@ -105,88 +90,200 @@ namespace Arysoft.ARI.NF48.Api.Services
                 if (filters.IncludeDeleted == null) filters.IncludeDeleted = false;
                 items = (bool)filters.IncludeDeleted
                     ? items.Where(e => e.Status != AuditStatusType.Nothing)
-                    : items.Where(e => e.Status != AuditStatusType.Nothing && e.Status != AuditStatusType.Deleted);
+                    : items.Where(e => e.Status != AuditStatusType.Nothing
+                        && e.Status != AuditStatusType.Deleted);
             }
 
-            // Order
+            // Order (ThenBy ID: paginación estable cuando hay empates)
 
             switch (filters.Order)
             {
-                case AuditOrderType.Date:
-                    items = items.OrderBy(e => e.StartDate);
-                    break;
                 case AuditOrderType.Status:
-                    items = items.OrderBy(e => e.Status);
+                    items = items.OrderBy(e => e.Status).ThenBy(e => e.ID);
                     break;
                 case AuditOrderType.DateDesc:
-                    items = items.OrderByDescending(e => e.StartDate);
+                    items = items.OrderByDescending(e => e.StartDate).ThenBy(e => e.ID);
                     break;
                 case AuditOrderType.StatusDesc:
-                    items = items.OrderByDescending(e => e.Status);
+                    items = items.OrderByDescending(e => e.Status).ThenBy(e => e.ID);
                     break;
+                case AuditOrderType.Date:
                 default:
-                    items = items.OrderBy(e => e.StartDate);
+                    items = items.OrderBy(e => e.StartDate).ThenBy(e => e.ID);
                     break;
             }
 
-            // Validar si están en ejecución para ponerlos InProcess o Finished
-            // y agregar una nota
-
-            var hasChanges = false;
-            var noteRepository = new BaseRepository<Note>();
-
-            foreach (var item in items)
-            {
-                // Agregando la última hora del día
-                var endDate = item.EndDate.Value.Date.AddDays(1).AddSeconds(-1);
-                var hasInternalChanges = false; // para solo llamar una vez a .Update
-
-                if (item.Status == AuditStatusType.Confirmed && 
-                    item.StartDate <= DateTime.UtcNow && endDate >= DateTime.UtcNow)
-                {
-                    item.Status = AuditStatusType.InProcess;
-                    hasInternalChanges = true;
-                    hasChanges = true;
-                }
-
-                if ((item.Status == AuditStatusType.Confirmed || item.Status == AuditStatusType.InProcess) &&
-                    endDate < DateTime.UtcNow)
-                {   
-                    item.Status = AuditStatusType.Finished;
-                    hasInternalChanges = true;
-                    hasChanges = true;
-                }
-
-                if (hasInternalChanges)
-                {   
-                    var note = new Note
-                    {
-                        ID = Guid.NewGuid(),
-                        OwnerID = item.ID,
-                        Text = $"Status changed to {item.Status.ToString().ToUpper()}",
-                        UpdatedUser = "system",
-                        Created = DateTime.UtcNow,
-                        Updated = DateTime.UtcNow
-                    };
-                    noteRepository.Add(note);
-                    
-                    _repository.Update(item);
-                }
-            }
-
-            if (hasChanges)
-            {
-                noteRepository.SaveChanges();
-                _repository.SaveChanges();
-            }   
-
-            // Paging
+            // Pagination (SQL)
 
             var pagedItems = PagedList<Audit>
                 .Create(items, filters.PageNumber, filters.PageSize);
-
+            await _repository.LoadListRelationsAsync(pagedItems);
             return pagedItems;
         } // Gets
+
+        //public PagedList<Audit> Gets(AuditQueryFilters filters)
+        //{
+        //    var items = _repository.Gets();
+
+        //    // Filters
+
+        //    if (filters.OrganizationID != null && filters.OrganizationID != Guid.Empty)
+        //    {
+        //        items = items
+        //            .Where(e => 
+        //                e.OrganizationID == filters.OrganizationID
+        //            );
+        //    }
+
+        //    if (filters.AuditCycleID != null && filters.AuditCycleID != Guid.Empty)
+        //    {
+        //        items = items
+        //            .Where(e => e.AuditStandards
+        //                .Where(asd => asd.AuditCycleID == filters.AuditCycleID)
+        //                .Any()
+        //            );
+        //    }
+
+        //    if (filters.AuditorID != null && filters.AuditorID != Guid.Empty)
+        //    {
+        //        items = items
+        //            .Where(e => e.AuditAuditors != null && e.AuditAuditors
+        //                .Where(aa => aa.AuditorID == filters.AuditorID)
+        //                .Any()
+        //            );
+        //    }
+
+        //    if (filters.StandardID != null && filters.StandardID != Guid.Empty)
+        //    {
+        //        items = items
+        //            .Where(e => e.AuditStandards != null && e.AuditStandards
+        //                .Where(ads => ads.AuditCycle != null && ads.AuditCycle.StandardID == filters.StandardID)
+        //                .Any()
+        //            );
+        //    }
+
+        //    if (!string.IsNullOrEmpty(filters.Text))
+        //    {
+        //        filters.Text = filters.Text.ToLower().Trim();
+        //        items = items
+        //            .Where(e =>
+        //                (e.Description != null && e.Description.ToLower().Contains(filters.Text))
+        //                || (e.AuditAuditors != null && e.AuditAuditors
+        //                    .Where(aa => aa.Auditor != null &&
+        //                        ((aa.Auditor.FirstName != null && aa.Auditor.FirstName.ToLower().Contains(filters.Text))
+        //                        || (aa.Auditor.MiddleName != null && aa.Auditor.MiddleName.ToLower().Contains(filters.Text))
+        //                        || (aa.Auditor.LastName != null && aa.Auditor.LastName.ToLower().Contains(filters.Text)))
+        //                    ).Any())
+        //                || (e.AuditStandards != null && e.AuditStandards
+        //                    .Where(ads => ads.Standard != null && 
+        //                        ((ads.Standard.Name != null && ads.Standard.Name.ToLower().Contains(filters.Text))
+        //                        || (ads.Standard.Description != null && ads.Standard.Description.ToLower().Contains(filters.Text)))
+        //                    ).Any())
+        //            );
+        //    }
+
+        //    if (filters.StartDate != null)
+        //    {
+        //        items = items.Where(e => e.EndDate >= filters.StartDate);
+        //    }
+
+        //    if (filters.EndDate != null)
+        //    {
+        //        items = items
+        //            .Where(e => e.StartDate <= filters.EndDate);
+        //    }
+
+        //    if (filters.Status != null && filters.Status != AuditStatusType.Nothing)
+        //    {
+        //        items = items.Where(e => e.Status == filters.Status);
+        //    }
+        //    else
+        //    {
+        //        if (filters.IncludeDeleted == null) filters.IncludeDeleted = false;
+        //        items = (bool)filters.IncludeDeleted
+        //            ? items.Where(e => e.Status != AuditStatusType.Nothing)
+        //            : items.Where(e => e.Status != AuditStatusType.Nothing && e.Status != AuditStatusType.Deleted);
+        //    }
+
+        //    // Order
+
+        //    switch (filters.Order)
+        //    {
+        //        case AuditOrderType.Date:
+        //            items = items.OrderBy(e => e.StartDate);
+        //            break;
+        //        case AuditOrderType.Status:
+        //            items = items.OrderBy(e => e.Status);
+        //            break;
+        //        case AuditOrderType.DateDesc:
+        //            items = items.OrderByDescending(e => e.StartDate);
+        //            break;
+        //        case AuditOrderType.StatusDesc:
+        //            items = items.OrderByDescending(e => e.Status);
+        //            break;
+        //        default:
+        //            items = items.OrderBy(e => e.StartDate);
+        //            break;
+        //    }
+
+        //    // Validar si están en ejecución para ponerlos InProcess o Finished
+        //    // y agregar una nota
+
+        //    var hasChanges = false;
+        //    var noteRepository = new BaseRepository<Note>();
+
+        //    foreach (var item in items)
+        //    {
+        //        // Agregando la última hora del día
+        //        var endDate = item.EndDate.Value.Date.AddDays(1).AddSeconds(-1);
+        //        var hasInternalChanges = false; // para solo llamar una vez a .Update
+
+        //        if (item.Status == AuditStatusType.Confirmed && 
+        //            item.StartDate <= DateTime.UtcNow && endDate >= DateTime.UtcNow)
+        //        {
+        //            item.Status = AuditStatusType.InProcess;
+        //            hasInternalChanges = true;
+        //            hasChanges = true;
+        //        }
+
+        //        if ((item.Status == AuditStatusType.Confirmed || item.Status == AuditStatusType.InProcess) &&
+        //            endDate < DateTime.UtcNow)
+        //        {   
+        //            item.Status = AuditStatusType.Finished;
+        //            hasInternalChanges = true;
+        //            hasChanges = true;
+        //        }
+
+        //        if (hasInternalChanges)
+        //        {   
+        //            var note = new Note
+        //            {
+        //                ID = Guid.NewGuid(),
+        //                OwnerID = item.ID,
+        //                Text = $"Status changed to {item.Status.ToString().ToUpper()}",
+        //                UpdatedUser = "system",
+        //                Created = DateTime.UtcNow,
+        //                Updated = DateTime.UtcNow
+        //            };
+        //            noteRepository.Add(note);
+
+        //            _repository.Update(item);
+        //        }
+        //    }
+
+        //    if (hasChanges)
+        //    {
+        //        noteRepository.SaveChanges();
+        //        _repository.SaveChanges();
+        //    }   
+
+        //    // Paging
+
+        //    var pagedItems = PagedList<Audit>
+        //        .Create(items, filters.PageNumber, filters.PageSize);
+
+        //    return pagedItems;
+        //} // Gets
 
         public async Task<Audit> GetAsync(Guid id)
         {
@@ -203,7 +300,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 hasChanges = true;
             }
 
-            // En confirmed ambién por si se registra una auditoria antigua
+            // En confirmed también por si se registra una auditoria antigua
             if ((item.Status == AuditStatusType.Confirmed || item.Status == AuditStatusType.InProcess) 
                 && endDate < DateTime.UtcNow)
             {
@@ -230,7 +327,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             return item;
         } // GetAsync
 
-        // metodo que devuelve un array de tres elementos int
+        // metodo que devuelve un array de seis elementos int
         public async Task<int[]> GetAuditsInMonthAsync(DateTime? value = null)
         {
             var thisValue = value ?? DateTime.UtcNow;
@@ -310,17 +407,20 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Validations
 
-            await ValidateAuditAsync(item, foundItem);            
+            await ValidateAuditAsync(item, foundItem);
 
             // Assigning values
 
-            //if (item.Status == AuditStatusType.Nothing)
-            //    item.Status = AuditStatusType.Scheduled;
+            if (item.Status != foundItem.Status) // El status cambió, registrar fecha
+            {
+                foundItem.StatusChangedDate = DateTime.UtcNow;
+            }
 
             foundItem.Description = item.Description;
             foundItem.StartDate = item.StartDate;
             foundItem.EndDate = item.EndDate;            
             foundItem.IsMultisite = item.IsMultisite;
+            foundItem.HasNonConformities = item.HasNonConformities;
             foundItem.Days = item.Days;
             foundItem.IncludeSaturday = item.IncludeSaturday;
             foundItem.IncludeSunday = item.IncludeSunday;
@@ -445,7 +545,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
         } // DelSiteAsync
 
-        // PRIVATE
+        #region PRIVATE
 
         private async Task ValidateAuditAsync(Audit newItem, Audit currentItem)
         {
@@ -498,6 +598,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             //} // IsMultisite
 
             var isAuditorBusy = false;
+
             foreach (var auditAuditor in currentItem.AuditAuditors
                 .Where(aa => aa.Status == StatusType.Active))
             {
@@ -515,6 +616,24 @@ namespace Arysoft.ARI.NF48.Api.Services
                 throw new BusinessException("At least one auditor is assigned to another audit event");
 
         } // ValidateAudit
+
+        ////TODO: Ver como aplicar este funcionamiento, considerando que un Audit para validar
+        ////viene sin colecciones
+        //public async Task<bool> HasAuditorConflictAsync(
+        //    IEnumerable<Guid> auditorIDs, 
+        //    DateTime startDate, DateTime endDate, 
+        //    Guid excludeAuditID)
+        //{
+        //    var _auditAuditorRepository = new AuditAuditorRepository();
+        //    var ids = auditorIDs.ToList();
+
+        //    return await _auditAuditorRepository.Gets()
+        //        .AnyAsync(aa => ids.Contains(aa.AuditorID)
+        //            && aa.AuditID != excludeAuditID
+        //            && aa.Audit.StartDate <= endDate
+        //            && aa.Audit.EndDate >= startDate
+        //            && aa.Audit.Status == StatusType.Active);
+        //} // HasAuditorConflictAsync
 
         //private void CheckMinimalAuditCycleDocumentation(AuditCycle auditCycle)
         //{
@@ -566,5 +685,40 @@ namespace Arysoft.ARI.NF48.Api.Services
         //        throw new BusinessException("Must have at last a App form, an ADC, a Proposal, a Contract and a Confirmation Letter active document");
 
         //} // CheckMinimalAuditCycleDocumentation
+
+        // Confirmed -> InProcess -> Finished según fechas, con nota por cada cambio
+        private void SyncStatusByDate()
+        {
+            var now = DateTime.UtcNow;
+            var pending = _repository.GetPendingStatusChange(now);
+
+            if (pending.Count == 0)
+                return;
+
+            using (var noteRepository = new BaseRepository<Note>())
+            {
+                foreach (var item in pending)
+                {
+                    item.Status = item.EndDate.Value < now.Date
+                        ? AuditStatusType.Finished
+                        : AuditStatusType.InProcess;
+
+                    noteRepository.Add(new Note
+                    {
+                        ID = Guid.NewGuid(),
+                        OwnerID = item.ID,
+                        Text = $"Status changed to {item.Status.ToString().ToUpper()}",
+                        UpdatedUser = "system",
+                        Created = now,
+                        Updated = now
+                    });
+                }
+
+                noteRepository.SaveChanges();
+                _repository.SaveChanges();
+            }
+        } // SyncStatusByDate
+
+        #endregion
     }
 }

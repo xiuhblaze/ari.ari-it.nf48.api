@@ -32,7 +32,7 @@ namespace Arysoft.ARI.NF48.Api.Controllers
         [ResponseType(typeof(ApiResponse<IEnumerable<AuditItemListDto>>))]
         public async Task<IHttpActionResult> GetAudits([FromUri] AuditQueryFilters filters)
         {
-            var items = _service.Gets(filters);
+            var items = await _service.Gets(filters);
             var itemDto = await AuditMapping.AuditToListDto(items);
             var response = new ApiResponse<IEnumerable<AuditItemListDto>>(itemDto)
             {
