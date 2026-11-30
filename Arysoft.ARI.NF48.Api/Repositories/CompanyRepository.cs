@@ -8,13 +8,19 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 {
     public class CompanyRepository : BaseRepository<Company>
     {
+        public override IQueryable<Company> Query() 
+        {
+            return base.Query()
+                .Include(c => c.Organization);
+        } // Query
+
         public async Task<bool> ExistCompanyNameAsync(string name, Guid organizationID, Guid? exceptionID)
         {
             name = name.ToLower().Trim();
             var response = _model.Where(o => 
                 o.Name.ToLower() == name 
-                && o.ID == organizationID);
-            if (exceptionID != null && exceptionID != Guid.Empty)
+                && o.OrganizationID == organizationID);
+            if (exceptionID.HasValue && exceptionID.Value != Guid.Empty)
             {
                 response = response.Where(o => o.ID != exceptionID);
             }

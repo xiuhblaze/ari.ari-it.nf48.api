@@ -7,27 +7,30 @@ using Arysoft.ARI.NF48.Api.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Arysoft.ARI.NF48.Api.Services
 {
-    public class SiteService
+    public class SiteService : IDisposable
     {
-        private readonly SiteRepository _siteRepository;
+        private readonly SiteRepository _repository;
 
         // CONSTRUCTOR
 
         public SiteService()
         {
-            _siteRepository = new SiteRepository();
+            _repository = new SiteRepository();
         }
 
         // METHODS
 
         public PagedList<Site> Gets(SiteQueryFilters filters)
         {
-            var items = _siteRepository.Gets();
+            // Query sin ejecutar: todo lo siguiente se traduce a SQL
+            var items = _repository.Query();
+            //var items = _repository.Gets();
 
             // Filters
 
@@ -52,8 +55,8 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
             else
             {
-                if (filters.IncludeDeleted == null) filters.IncludeDeleted = false;
-                items = (bool)filters.IncludeDeleted
+                var includeDeleted = filters.IncludeDeleted ?? false;
+                items = includeDeleted
                     ? items.Where(e => e.Status != StatusType.Nothing)
                     : items.Where(e => e.Status != StatusType.Nothing && e.Status != StatusType.Deleted);
             }
@@ -132,7 +135,7 @@ namespace Arysoft.ARI.NF48.Api.Services
         /// <returns></returns>
         public async Task<Site> GetAsync(Guid id)
         { 
-            return await _siteRepository.GetAsync(id);
+            return await _repository.GetAsync(id);
         } // GetAsync
 
         /// <summary>
@@ -142,12 +145,9 @@ namespace Arysoft.ARI.NF48.Api.Services
         /// <param name="item"></param>
         /// <returns></returns>
         /// <exception cref="BusinessException"></exception>
-        public async Task<Site> AddAsync(Site item)
+        public async Task<Site> CreateAsync(Site item)
         {
             // Validations
-
-            //if (string.IsNullOrEmpty(item.UpdatedUser)) // Debe de validar si existe el usuario
-            //    throw new BusinessException("Updated user was not specified");
 
             if (item.OrganizationID == null || item.OrganizationID == Guid.Empty)
                 throw new BusinessException("Must first assign Organization");
@@ -161,13 +161,22 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Execute queries
 
-            // Nota: Cuenta con eliminación en cascada para los Shifts
-            await _siteRepository.DeleteTmpByUserAsync(item.UpdatedUser); 
-            _siteRepository.Add(item);
-            await _siteRepository.SaveChangesAsync();
-
+            try
+            {
+                // Nota: Cuenta con eliminación en cascada para los Shifts
+                await _repository.DeleteTmpByUserAsync(item.UpdatedUser);
+                _repository.Add(item);
+                await _repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new BusinessException(
+                    $"SiteService.CreateAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
+            }
             return item;
-        } // AddAsync
+        } // CreateAsync
 
         /// <summary>
         /// Actualiza la información de un Site, si es un registro nuevo (Status: 0), lo marca como
@@ -180,12 +189,12 @@ namespace Arysoft.ARI.NF48.Api.Services
         { 
             // Validations
 
-            var foundItem = await _siteRepository.GetAsync(item.ID)
+            var foundItem = await _repository.GetAsync(item.ID)
                 ?? throw new BusinessException("The record to update was not found");
 
             if (item.Type == SiteType.Main)
             {
-                await _siteRepository.SetToNotSiteMainAsync(foundItem.OrganizationID);
+                await _repository.SetToNotSiteMainAsync(foundItem.OrganizationID);
             }
 
             // Assigning values
@@ -209,12 +218,15 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             try
             { 
-                _siteRepository.Update(foundItem);
-                await _siteRepository.SaveChangesAsync();
+                _repository.Update(foundItem);
+                await _repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"SiteService.UpdateAsync: {ex.Message}");
+                throw new BusinessException(
+                    $"SiteService.UpdateAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
             }
 
             return foundItem;
@@ -222,7 +234,7 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public async Task DeleteAsync(Site item)
         {
-            var foundItem = await _siteRepository.GetAsync(item.ID)
+            var foundItem = await _repository.GetAsync(item.ID)
                 ?? throw new BusinessException("The record to delete was not found");
 
 
@@ -231,7 +243,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 if (foundItem.Shifts.Any())
                     throw new BusinessException("The record want to delete, still has Shifts");
 
-                _siteRepository.Delete(foundItem);
+                _repository.Delete(foundItem);
             }
             else
             {
@@ -241,17 +253,27 @@ namespace Arysoft.ARI.NF48.Api.Services
                 foundItem.Updated = DateTime.UtcNow;
                 foundItem.UpdatedUser = item.UpdatedUser;
 
-                _siteRepository.Update(foundItem);
+                _repository.Update(foundItem);
             }
 
             try
             { 
-                _siteRepository.SaveChanges();
+                _repository.SaveChanges();
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"SiteService.DeleteAsync: {ex.Message}");
+                throw new BusinessException(
+                    $"SiteService.DeleteAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
             }
         } // DeleteAsync
+
+        // DISPOSE
+
+        public void Dispose()
+        {
+            _repository.Dispose();
+        }
     }
 }

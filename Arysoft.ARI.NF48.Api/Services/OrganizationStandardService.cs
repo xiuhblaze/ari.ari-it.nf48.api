@@ -6,11 +6,12 @@ using Arysoft.ARI.NF48.Api.QueryFilters;
 using Arysoft.ARI.NF48.Api.Repositories;
 using System;
 using System.Linq;
+using System.Net;
 using System.Threading.Tasks;
 
 namespace Arysoft.ARI.NF48.Api.Services
 {
-    public class OrganizationStandardService
+    public class OrganizationStandardService : IDisposable
     {
         private readonly OrganizationStandardRepository _repository;
 
@@ -25,7 +26,9 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public PagedList<OrganizationStandard> Gets(OrganizationStandardQueryFilters filters)
         {
-            var items = _repository.Gets();
+            // Query sin ejecutar: todo lo siguiente se traduce a SQL
+            var items = _repository.Query();
+            //var items = _repository.Gets();
 
             // Filters
 
@@ -53,8 +56,8 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
             else
             {
-                if (filters.IncludeDeleted == null) filters.IncludeDeleted = false;
-                items = (bool)filters.IncludeDeleted
+                var includeDeleted = filters.IncludeDeleted ?? false;
+                items = includeDeleted
                     ? items.Where(e => e.Status != StatusType.Nothing)
                     : items.Where(e => e.Status != StatusType.Nothing && e.Status != StatusType.Deleted);
             }
@@ -98,7 +101,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             return await _repository.GetAsync(id);
         } // GetAsync
 
-        public async Task<OrganizationStandard> AddAsync(OrganizationStandard item)
+        public async Task<OrganizationStandard> CreateAsync(OrganizationStandard item)
         {
             // Assigning values
 
@@ -117,11 +120,14 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"OrganizationStandardService.AddAsync: {ex.Message}");
+                throw new BusinessException(
+                    $"OrganizationStandardService.CreateAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
             }
 
             return item;
-        } // AddAsync
+        } // CreateAsync
 
         public async Task<OrganizationStandard> UpdateAsync(OrganizationStandard item)
         {
@@ -163,7 +169,10 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"OrganizationStandardService.UpdateAsync: {ex.Message}");
+                throw new BusinessException(
+                    $"OrganizationStandardService.UpdateAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
             }
 
             return foundItem;
@@ -201,8 +210,18 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"OrganizationStandardService.DeleteAsync: {ex.Message}");
+                throw new BusinessException(
+                    $"OrganizationStandardService.DeleteAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError,
+                    ex);
             }
         } // DeleteAsync
+
+        // DISPOSE
+
+        public void Dispose()
+        {
+            _repository.Dispose();
+        }
     }
 }

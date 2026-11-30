@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
-    public class CompanyItemListDto
+    public class CompanyListDto
     {
         public Guid ID { get; set; }
 
@@ -14,8 +14,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string Name { get; set; }
 
         public string LegalEntity { get; set; }
-
-        //public string COID { get; set; }
 
         public StatusType Status { get; set; }
 
@@ -26,7 +24,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string OrganizationName { get; set; }
     } // CompanyItemListDto
 
-    public class CompanyItemDetailDto
+    public class CompanyDetailDto
     {
         public Guid ID { get; set; }
 
@@ -35,8 +33,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string Name { get; set; }
 
         public string LegalEntity { get; set; }
-
-        //public string COID { get; set; }
 
         public StatusType Status { get; set; }
 
@@ -48,7 +44,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         // RELATIONS
 
-        public OrganizationItemListDto Organization { get; set; }
+        public OrganizationSummaryDto Organization { get; set; }
     } // CompanyItemDetailDto
 
     public class CompanyPostDto
@@ -73,10 +69,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         [Required]
         [StringLength(50)]
         public string LegalEntity { get; set; }
-                
-        //[StringLength(20)]
-        //public string COID { get; set; }
-
+        
         [Required]
         public StatusType Status { get; set; }
 

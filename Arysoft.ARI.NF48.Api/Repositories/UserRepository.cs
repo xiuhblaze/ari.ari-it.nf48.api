@@ -1,5 +1,6 @@
 ﻿using Arysoft.ARI.NF48.Api.Exceptions;
 using Arysoft.ARI.NF48.Api.Models;
+using Arysoft.ARI.NF48.Api.Tools;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -50,6 +51,39 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                 .Where(m => m.Username == username && m.PasswordHash == passwordHash)
                 .FirstOrDefaultAsync();
         } // GetUserByLoginAsync
+
+        public async Task<string> GetFullNameByIDAsync(Guid id)
+        {
+            var item = await GetAsync(id);
+
+            if (item == null) return string.Empty;
+
+            return Strings.FullName(
+                item.FirstName, 
+                string.Empty, 
+                item.LastName
+            );
+        } // GetFullNameByIDAsync
+
+        /// <summary>
+        /// Obtiene una lista de los nombres de usuario en base al listado de
+        /// IDs relacionados con UserID
+        /// </summary>
+        /// <param name="ids">IDs de los usuarios</param>
+        /// <returns>
+        /// Diccionario UsuarioID -> FullName encontrados
+        /// </returns>
+        public async Task<Dictionary<Guid, string>> GetFullNamesByIDsAsync(IEnumerable<Guid> ids)
+        {
+            var items = await _model
+                .Where(i => ids.Contains(i.ID))
+                .ToListAsync();
+
+            return items.ToDictionary(
+                x => x.ID,
+                x => Strings.FullName(x.FirstName, string.Empty, x.LastName)
+            );
+        } // GetFullNamesByIDsAsync
 
         public async Task<bool> ValidatePasswordAsync(Guid id, string passwordHash)
         {
