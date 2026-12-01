@@ -5,6 +5,53 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class AuditListDto
+    {
+        public Guid ID { get; set; }
+
+        public Guid? OrganizationID { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public bool? IsMultisite { get; set; }
+
+        public bool? HasNonConformities { get; set; }
+
+        public string Days { get; set; }
+
+        public bool? IncludeSaturday { get; set; }
+
+        public bool? IncludeSunday { get; set; }
+
+        public DateTime? StatusChangedDate { get; set; }
+
+        public string ExtraInfo { get; set; }
+
+        public AuditStatusType Status { get; set; }
+
+        // RELATIONS
+
+        public string OrganizationName { get; set; }
+
+        public string AuditCycleName { get; set; }
+
+        public int AuditorsCount { get; set; }
+
+        public IEnumerable<AuditAuditorItemListDto> Auditors { get; set; }
+
+        public IEnumerable<AuditStandardItemListDto> Standards { get; set; }
+
+        public int DocumentsCount { get; set; }
+
+        public int NotesCount { get; set; }
+
+        public int SitesCount { get; set; }
+    }
+
+    // OLD DTOs
+
     public class AuditItemListDto
     {
         public Guid ID { get; set; }

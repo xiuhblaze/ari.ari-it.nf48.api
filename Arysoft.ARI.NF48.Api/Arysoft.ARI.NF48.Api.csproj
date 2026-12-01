@@ -387,9 +387,11 @@
     <Compile Include="Mappings\AuditCycleDocumentMapping.cs" />
     <Compile Include="Mappings\AuditCycleMapping.cs" />
     <Compile Include="Mappings\AuditDocumentMapping.cs" />
+    <Compile Include="Mappings\AuditMapper.cs" />
     <Compile Include="Mappings\AuditMapping.cs" />
     <Compile Include="Mappings\AuditorDocumentMapping.cs" />
     <Compile Include="Mappings\AuditorStandardMapping.cs" />
+    <Compile Include="Mappings\AuditStandardMapper.cs" />
     <Compile Include="Mappings\AuditStandardMapping.cs" />
     <Compile Include="Mappings\CalendarBlockMapper.cs" />
     <Compile Include="Mappings\CatAuditorDocumentMapping.cs" />
@@ -400,6 +402,7 @@
     <Compile Include="Mappings\ContactMapping.cs" />
     <Compile Include="Mappings\MD5Mapping.cs" />
     <Compile Include="Mappings\NaceCodeMapping.cs" />
+    <Compile Include="Mappings\NoteMapper.cs" />
     <Compile Include="Mappings\NoteMapping.cs" />
     <Compile Include="Mappings\OrganizationMapping.cs" />
     <Compile Include="Mappings\OrganizationStandardMapping.cs" />
@@ -409,6 +412,7 @@
     <Compile Include="Mappings\RoleMapping.cs" />
     <Compile Include="Mappings\ShiftMapping.cs" />
     <Compile Include="Mappings\SiteMapping.cs" />
+    <Compile Include="Mappings\StandardMapper.cs" />
     <Compile Include="Mappings\StandardMapping.cs" />
     <Compile Include="Mappings\StandardTemplateMapping.cs" />
     <Compile Include="Mappings\UserMapping.cs" />

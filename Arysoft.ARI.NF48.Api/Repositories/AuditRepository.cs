@@ -79,7 +79,6 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             }
         } // LoadListRelationsAsync 
 
-
         public Audit GetNextAudit(Guid? ownerID, DateTime? initialDate, AuditNextAuditOwnerType owner)
         {  
             var items = _model

@@ -1,6 +1,7 @@
 ﻿using Arysoft.ARI.NF48.Api.Enumerations;
 using Arysoft.ARI.NF48.Api.Models;
 using System;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Threading.Tasks;
@@ -9,6 +10,42 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 {
     public class StandardRepository : BaseRepository<Standard>
     {
+        public override async Task<Standard> GetAsync(Guid id, bool asNoTracking = false)
+        {
+            var query = _model;
+
+            if (asNoTracking)
+                return await query.AsNoTracking().FirstOrDefaultAsync(s => s.ID == id);
+
+            var item = await query.FirstOrDefaultAsync(s => s.ID == id);
+            if (item == null) return null;
+
+            //var entry = _context.Entry(item);
+            //await entry.Collection(s => s.AuditorStandards).LoadAsync();
+            //await entry.Collection(s => s.OrganizationStandards).LoadAsync();
+            await LoadCollectionAsync(item, s => s.AuditorStandards);
+            await LoadCollectionAsync(item, s => s.OrganizationStandards);
+
+            return item;
+        } // GetAsync
+
+        public async Task LoadListRelationsAsync(IList<Standard> items)
+        {
+            if (items == null || items.Count == 0) return;
+
+            var ids = items.Select(i => i.ID).ToList();
+
+            await _context.Set<AuditorStandard>()
+                .Where(i => ids.Contains(i.StandardID ?? Guid.Empty))
+                .Include(i => i.Auditor)
+                .LoadAsync();
+            await _context.Set<OrganizationStandard>()
+                .Where(i => ids.Contains(i.StandardID ?? Guid.Empty))
+                .Include(i => i.Organization)
+                .LoadAsync();
+
+        } // LoadListRelationsAsync
+
         public async Task<bool> ExistNameAsync(string name, Guid exceptionID)
         {
             return await _model
@@ -17,20 +54,6 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                     && m.ID != exceptionID
                 ).AnyAsync();
         } // ExistNameAsync
-
-        //public override async Task DeleteTmpByUser(string username)
-        //{
-        //    var items = await _model
-        //        .Where(m =>
-        //            m.UpdatedUser.ToUpper() == username.ToUpper().Trim()
-        //            && m.Status == StatusType.Nothing
-        //        ).ToListAsync();
-
-        //    foreach (var item in items)
-        //    {
-        //        _model.Remove(item);
-        //    }
-        //} // DeleteTmpByUser
 
         /// <summary>
         /// Verifica si el estandar tiene alguna asociacion
@@ -64,5 +87,17 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             return false;
         } // IsAnyAssociationAsync
+
+        // StandardRepository
+        public async Task<Dictionary<Guid, int>> CountOrganizationsByStandardAsync(List<Guid> standardIDs)
+        {
+            return await _context.Set<OrganizationStandard>()
+                .Where(os => os.StandardID != null
+                    && standardIDs.Contains(os.StandardID.Value)
+                    && os.Status != StatusType.Deleted)
+                .GroupBy(os => os.StandardID.Value)
+                .Select(g => new { ID = g.Key, Total = g.Count() })
+                .ToDictionaryAsync(x => x.ID, x => x.Total);
+        } // CountOrganizationsByStandardAsync
     }
 }

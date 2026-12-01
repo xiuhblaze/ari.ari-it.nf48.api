@@ -23,9 +23,10 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         // METHODS
 
-        public PagedList<Standard> Gets(StandardQueryFilters filters)
+        public async Task<PagedList<Standard>> Gets(StandardQueryFilters filters)
         {
-            var items = _standardRepository.Gets();
+            //var items = _standardRepository.Gets();
+            var items = _standardRepository.Query();
 
             // Filters
 
@@ -87,6 +88,7 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             var pagedItems = PagedList<Standard>
                 .Create(items, filters.PageNumber, filters.PageSize);
+            await _standardRepository.LoadListRelationsAsync(pagedItems);
 
             return pagedItems;
         } // Gets

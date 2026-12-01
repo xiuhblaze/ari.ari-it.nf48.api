@@ -1,10 +1,5 @@
-﻿using Arysoft.ARI.NF48.Api.Enumerations;
-using Arysoft.ARI.NF48.Api.Models;
+﻿using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
-using Arysoft.ARI.NF48.Api.Repositories;
-using System;
-using System.Collections;
-using System.Threading.Tasks;
 
 namespace Arysoft.ARI.NF48.Api.Mappings
 {

@@ -9,6 +9,7 @@ using Arysoft.ARI.NF48.Api.Services;
 using Arysoft.ARI.NF48.Api.Tools;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
@@ -30,12 +31,15 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
         // GET: api/Standards
         [HttpGet]
-        [ResponseType(typeof(ApiResponse<IEnumerable<Standard>>))]
-        public IHttpActionResult GetStandards([FromUri]StandardQueryFilters filters)
+        [ResponseType(typeof(ApiResponse<IEnumerable<StandardListDto>>))]
+        public async Task<IHttpActionResult> GetStandards([FromUri]StandardQueryFilters filters)
         {
-            var items = _standardService.Gets(filters);
-            var itemsDto = StandardMapping.StandardsToListDto(items);
-            var response = new ApiResponse<IEnumerable<StandardItemListDto>>(itemsDto)
+            var items = await _standardService.Gets(filters);
+            var itemsDto = items
+                .Select(i => i.ToListDto())
+                .ToList();
+            //var itemsDto = StandardMapping.StandardsToListDto(items);
+            var response = new ApiResponse<IEnumerable<StandardListDto>>(itemsDto)
             {
                 Meta = new Metadata
                 {

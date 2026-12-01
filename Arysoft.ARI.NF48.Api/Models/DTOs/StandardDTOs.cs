@@ -5,6 +5,45 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class StandardSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string Name { get; set; }
+
+        public string Description { get; set; }
+
+        public StandardBaseType? StandardBase { get; set; }
+
+        public StatusType Status { get; set; }
+    } // StandardSummaryDto
+
+    public class StandardListDto
+    {
+        public Guid ID { get; set; }
+
+        public string Name { get; set; }
+
+        public string Description { get; set; }
+
+        public StandardBaseType? StandardBase { get; set; }
+
+        public StatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
+
+        public DateTime Updated { get; set; }
+
+        public string UpdatedUser { get; set; }
+
+        // RELATIONS
+
+        public int AuditorsCount { get; set; }
+
+        public int OrganizationsCount { get; set; }
+    } // StandardItemListDto
+
+    [Obsolete("Sustituir por StandardListDto", false)]
     public class StandardItemListDto
     {
         public Guid ID { get; set; }
@@ -33,6 +72,32 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
     } // StandardItemListDto
 
+    public class StandardDetailDto
+    {
+        public Guid ID { get; set; }
+
+        public string Name { get; set; }
+
+        public string Description { get; set; }
+
+        public StandardBaseType? StandardBase { get; set; }
+
+        public StatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
+
+        public DateTime Updated { get; set; }
+
+        public string UpdatedUser { get; set; }
+
+        // RELATIONS
+
+        public IReadOnlyList<AuditorStandardItemListDto> Auditors { get; set; }
+
+        public IReadOnlyList<OrganizationStandardItemListDto> Organizations { get; set; }
+    } // StandardDetailDto
+
+    [Obsolete("Sustituir por StandardDetailDto", false)]
     public class StandardItemDetailDto
     {
         public Guid ID { get; set; }
@@ -53,13 +118,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         // RELATIONS
 
-        // public IEnumerable<ApplicationItemListDto> Applications { get; set; }
-
         public IEnumerable<AuditorStandardItemListDto> Auditors { get; set; }
-
-        // public IEnumerable<CatAuditorDocumentItemListDto> CatAuditorDocuments { get; set; }
-
-        // public IEnumerable<CertificateItemListDto> Certificates { get; set; }
 
         public IEnumerable<OrganizationStandardItemListDto> Organizations { get; set; }
     } // StandardItemDetailDto
@@ -82,12 +141,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         [StringLength(250)]
         public string Description { get; set; }
-
-        //[Range(0, 20, ErrorMessage = "Value for Max Reduction Days must be between {1} and {2}.")]
-        //public int? MaxReductionDays { get; set; }
-
-        //[Range(0, 20, ErrorMessage = "Value for Max Reduction Days must be between {1} and {2}.")]
-        //public int? SalesMaxReductionDays { get; set; }
 
         [Required]
         public StandardBaseType? StandardBase { get; set; }

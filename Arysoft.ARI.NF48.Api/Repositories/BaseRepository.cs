@@ -82,6 +82,13 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             await _context.Entry(item).Reference(navigation).LoadAsync();
         } // LoadReferenceAsync
 
+        public async Task LoadCollectionAsync<TElement>(
+            T item,
+            Expression<Func<T, ICollection<TElement>>> navigation) where TElement : class
+        {
+            await _context.Entry(item).Collection(navigation).LoadAsync();
+        } // LoadCollectionAsync
+
         public void Add(T item)
         {
             _model.Add(item);
