@@ -5,6 +5,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class AuditAuditorSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string AuditorName { get; set; }
+
+        public bool? IsLeader { get; set; }
+
+        public bool? IsWitness { get; set; }
+
+        public StatusType Status { get; set; }
+
+        public IEnumerable<string> StandardsNames { get; set; }
+    } // AuditAuditorSummaryDto
+
     public class AuditAuditorItemListDto
     {
         public Guid ID { get; set; }

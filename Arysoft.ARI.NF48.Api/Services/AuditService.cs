@@ -326,8 +326,14 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             return item;
         } // GetAsync
-
-        // metodo que devuelve un array de seis elementos int
+                 
+        /// <summary>
+        /// Metodo que devuelve un array de seis elementos int con el total de 
+        /// auditorias en el mes correspondiente a la fecha recibida, cada una
+        /// sumada en su status actual.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
         public async Task<int[]> GetAuditsInMonthAsync(DateTime? value = null)
         {
             var thisValue = value ?? DateTime.UtcNow;
@@ -348,6 +354,18 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             return audits;
         } // GetAuditSummaryAsync
+
+        public async Task<List<OrganizationStandard>> GetOrganizationStandardsForAuditsAsync(IEnumerable<Audit> audits)
+        {
+            var ids = audits.Select(a => a.OrganizationID)
+                .Distinct()
+                .ToList();
+            var _organizationStandardRepository = new OrganizationStandardRepository();
+
+            return await _organizationStandardRepository.GetByOrganizationIDAsync(ids);
+        } // GetOrganizationStandardsForAuditsAsync
+
+        //public async Task<List<AuditStandard>>
 
         public async Task<Audit> AddAsync(Audit item)
         {
@@ -416,7 +434,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 foundItem.StatusChangedDate = DateTime.UtcNow;
             }
 
-            foundItem.Description = item.Description;
+            // foundItem.Description = item.Description;
             foundItem.StartDate = item.StartDate;
             foundItem.EndDate = item.EndDate;            
             foundItem.IsMultisite = item.IsMultisite;

@@ -4,6 +4,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class OrganizationStandardSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string OrganizationName { get; set; }
+
+        public string StandardName { get; set; }
+
+        public StandardBaseType StandardBase { get; set; }
+
+        public StatusType StandardStatus { get; set; }
+
+        public StatusType Status { get; set; }
+    } // OrganizationStandardSummaryDto
+
     public class OrganizationStandardItemListDto
     {
         public Guid ID { get; set; }

@@ -62,7 +62,10 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             var ids = audits.Select(a => a.ID).ToList();
 
-            await _context.Set<AuditAuditor>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
+            await _context.Set<AuditAuditor>()
+                .Where(x => ids.Contains(x.AuditID))
+                .Include(x => x.AuditStandards)
+                .LoadAsync();
             await _context.Set<AuditStandard>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
             await _context.Set<AuditDocument>().Where(x => ids.Contains(x.AuditID)).LoadAsync();
             await _context.Set<Note>().Where(x => ids.Contains(x.OwnerID)).LoadAsync();

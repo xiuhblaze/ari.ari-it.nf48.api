@@ -19,10 +19,6 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             var item = await query.FirstOrDefaultAsync(s => s.ID == id);
             if (item == null) return null;
-
-            //var entry = _context.Entry(item);
-            //await entry.Collection(s => s.AuditorStandards).LoadAsync();
-            //await entry.Collection(s => s.OrganizationStandards).LoadAsync();
             await LoadCollectionAsync(item, s => s.AuditorStandards);
             await LoadCollectionAsync(item, s => s.OrganizationStandards);
 

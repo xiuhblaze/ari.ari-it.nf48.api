@@ -154,8 +154,8 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Assigning values
 
-            if (item.Status == StatusType.Nothing)
-                item.Status = StatusType.Active;
+            //if (item.Status == StatusType.Nothing)
+            //    item.Status = StatusType.Active;
 
             foundItem.Name = item.Name;
             foundItem.LegalEntity = item.LegalEntity;

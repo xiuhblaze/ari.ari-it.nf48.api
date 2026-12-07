@@ -261,10 +261,12 @@
     <Compile Include="Controllers\AuditAuditorsController.cs" />
     <Compile Include="Controllers\AuditCyclesController.cs" />
     <Compile Include="Controllers\AuditCycleDocumentsController.cs" />
+    <Compile Include="Controllers\DocumentRulesController.cs" />
     <Compile Include="Controllers\AuditDocumentsController.cs" />
     <Compile Include="Controllers\AuditorDocumentsController.cs" />
     <Compile Include="Controllers\AuditorsController.cs" />
     <Compile Include="Controllers\AuditorStandardsController.cs" />
+    <Compile Include="Controllers\Audits.cs" />
     <Compile Include="Controllers\AuditsController.cs" />
     <Compile Include="Controllers\AuditStandardsController.cs" />
     <Compile Include="Controllers\CalendarBlocksController.cs" />
@@ -307,6 +309,7 @@
     <Compile Include="Data\Configurations\AuditCycleConfiguration.cs" />
     <Compile Include="Data\Configurations\AuditCycleDocumentConfiguration.cs" />
     <Compile Include="Data\Configurations\AuditDocumentConfiguration.cs" />
+    <Compile Include="Data\Configurations\DocumentRuleConfiguration.cs" />
     <Compile Include="Data\Configurations\AuditorConfiguration.cs" />
     <Compile Include="Data\Configurations\AuditorDocumentConfiguration.cs" />
     <Compile Include="Data\Configurations\AuditorStandardConfiguration.cs" />
@@ -343,6 +346,7 @@
     <Compile Include="Enumerations\AuditCycleEnum.cs" />
     <Compile Include="Enumerations\AuditCycleStandardEnum.cs" />
     <Compile Include="Enumerations\AuditDocumentEnum.cs" />
+    <Compile Include="Enumerations\DocumentRuleEnum.cs" />
     <Compile Include="Enumerations\AuditEnum.cs" />
     <Compile Include="Enumerations\AuditorDocumentEnums.cs" />
     <Compile Include="Enumerations\AuditorEnums.cs" />
@@ -383,10 +387,12 @@
     <Compile Include="Mappings\ADCSiteAuditMapping.cs" />
     <Compile Include="Mappings\ADCSiteMapping.cs" />
     <Compile Include="Mappings\AppFormMapping.cs" />
+    <Compile Include="Mappings\AuditAuditorMapper.cs" />
     <Compile Include="Mappings\AuditAuditorMapping.cs" />
     <Compile Include="Mappings\AuditCycleDocumentMapping.cs" />
     <Compile Include="Mappings\AuditCycleMapping.cs" />
     <Compile Include="Mappings\AuditDocumentMapping.cs" />
+    <Compile Include="Mappings\DocumentRuleMapper.cs" />
     <Compile Include="Mappings\AuditMapper.cs" />
     <Compile Include="Mappings\AuditMapping.cs" />
     <Compile Include="Mappings\AuditorDocumentMapping.cs" />
@@ -405,6 +411,7 @@
     <Compile Include="Mappings\NoteMapper.cs" />
     <Compile Include="Mappings\NoteMapping.cs" />
     <Compile Include="Mappings\OrganizationMapping.cs" />
+    <Compile Include="Mappings\OrganizationStandardMapper.cs" />
     <Compile Include="Mappings\OrganizationStandardMapping.cs" />
     <Compile Include="Mappings\ProposalAuditMapping.cs" />
     <Compile Include="Mappings\ProposalMapping.cs" />
@@ -428,6 +435,7 @@
     <Compile Include="Models\AuditCycle.cs" />
     <Compile Include="Models\AuditCycleDocument.cs" />
     <Compile Include="Models\AuditDocument.cs" />
+    <Compile Include="Models\DocumentRule.cs" />
     <Compile Include="Models\Auditor.cs" />
     <Compile Include="Models\AuditorDocument.cs" />
     <Compile Include="Models\AuditorStandard.cs" />
@@ -448,6 +456,7 @@
     <Compile Include="Models\DTOs\AuditCycleDocumentDTOs.cs" />
     <Compile Include="Models\DTOs\AuditCycleDTOs.cs" />
     <Compile Include="Models\DTOs\AuditDocumentDTOs.cs" />
+    <Compile Include="Models\DTOs\DocumentRuleDTOs.cs" />
     <Compile Include="Models\DTOs\AuditDTOs.cs" />
     <Compile Include="Models\DTOs\AuditorDocumentDTOs.cs" />
     <Compile Include="Models\DTOs\AuditorDTOs.cs" />
@@ -504,6 +513,7 @@
     <Compile Include="QueryFilters\AuditCycleQueryFilters.cs" />
     <Compile Include="QueryFilters\AuditCycleStandardQueryFilters.cs" />
     <Compile Include="QueryFilters\AuditDocumentQueryFilters.cs" />
+    <Compile Include="QueryFilters\DocumentRuleQueryFilters.cs" />
     <Compile Include="QueryFilters\AuditorDocumentQueryFilters.cs" />
     <Compile Include="QueryFilters\AuditorQueryFilters.cs" />
     <Compile Include="QueryFilters\AuditorStandardQueryFilters.cs" />
@@ -540,6 +550,7 @@
     <Compile Include="Repositories\AppFormRepository.cs" />
     <Compile Include="Repositories\AuditAuditorRepository.cs" />
     <Compile Include="Repositories\AuditDocumentRepository.cs" />
+    <Compile Include="Repositories\DocumentRuleRepository.cs" />
     <Compile Include="Repositories\AuditRepository.cs" />
     <Compile Include="Repositories\AuditCycleDocumentRepository.cs" />
     <Compile Include="Repositories\AuditCycleRepository.cs" />
@@ -578,6 +589,7 @@
     <Compile Include="Services\AuditAuditorService.cs" />
     <Compile Include="Services\AuditCycleDocumentService.cs" />
     <Compile Include="Services\AuditCycleService.cs" />
+    <Compile Include="Services\DocumentRuleService.cs" />
     <Compile Include="Services\AuditDocumentService.cs" />
     <Compile Include="Services\AuditorDocumentService.cs" />
     <Compile Include="Services\AuditorService.cs" />
@@ -713,6 +725,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\AuditDocumentRules\" />
     <Folder Include="Views\CalendarBlocks\" />
   </ItemGroup>
   <ItemGroup>

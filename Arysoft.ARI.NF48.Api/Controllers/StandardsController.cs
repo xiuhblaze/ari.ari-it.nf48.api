@@ -1,7 +1,6 @@
 ﻿using Arysoft.ARI.NF48.Api.CustomEntities;
 using Arysoft.ARI.NF48.Api.Exceptions;
 using Arysoft.ARI.NF48.Api.Mappings;
-using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
 using Arysoft.ARI.NF48.Api.QueryFilters;
 using Arysoft.ARI.NF48.Api.Response;
@@ -38,7 +37,6 @@ namespace Arysoft.ARI.NF48.Api.Controllers
             var itemsDto = items
                 .Select(i => i.ToListDto())
                 .ToList();
-            //var itemsDto = StandardMapping.StandardsToListDto(items);
             var response = new ApiResponse<IEnumerable<StandardListDto>>(itemsDto)
             {
                 Meta = new Metadata
@@ -57,48 +55,48 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
         // GET: api/Standards/5
         [HttpGet]
-        [ResponseType(typeof(ApiResponse<Standard>))]
+        [ResponseType(typeof(ApiResponse<StandardDetailDto>))]
         public async Task<IHttpActionResult> GetStandard(Guid id)
         {
             var item = await _standardService.GetAsync(id)
                 ?? throw new BusinessException("Item not found");
-            var itemDto = await StandardMapping.StandardToItemDetailDto(item);
-            var response = new ApiResponse<StandardItemDetailDto>(itemDto);
+            var itemDto = item.ToDetailDto();
+            var response = new ApiResponse<StandardDetailDto>(itemDto);
 
             return Ok(response);
         } // GetStandard
 
         // POST: api/Standards
         [HttpPost]
-        [ResponseType(typeof(ApiResponse<Standard>))]
-        public async Task<IHttpActionResult> PostStandard([FromBody] StandardPostDto itemAddDto)
+        [ResponseType(typeof(ApiResponse<StandardDetailDto>))]
+        public async Task<IHttpActionResult> PostStandard([FromBody] StandardCreateDto itemCreateDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            var itemToAdd = StandardMapping.ItemAddDtoToStandard(itemAddDto);
-            var item = await _standardService.AddAsync(itemToAdd);
-            var itemDto = await StandardMapping.StandardToItemDetailDto(item);
-            var response = new ApiResponse<StandardItemDetailDto>(itemDto);
+            var itemCreate = itemCreateDto.ToStandard();
+            var item = await _standardService.AddAsync(itemCreate);
+            var itemDto = item.ToDetailDto();
+            var response = new ApiResponse<StandardDetailDto>(itemDto);
 
             return Ok(response);
         } // PostStandard
 
         // PUT: api/Standards/5
         [HttpPut]
-        [ResponseType(typeof(ApiResponse<Standard>))]
-        public async Task<IHttpActionResult> PutStandard(Guid id, [FromBody] StandardPutDto itemEditDto)
+        [ResponseType(typeof(ApiResponse<StandardDetailDto>))]
+        public async Task<IHttpActionResult> PutStandard(Guid id, [FromBody] StandardUpdateDto itemUpdateDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemEditDto.ID)
+            if (id != itemUpdateDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var itemToEdit = StandardMapping.ItemEditDtoToStandard(itemEditDto);
-            var item = await _standardService.UpdateAsync(itemToEdit);
-            var itemDto = await StandardMapping.StandardToItemDetailDto(item);
-            var response = new ApiResponse<StandardItemDetailDto>(itemDto);
+            var itemUpdated = itemUpdateDto.ToStandard();
+            var item = await _standardService.UpdateAsync(itemUpdated);
+            var itemDto = item.ToDetailDto();
+            var response = new ApiResponse<StandardDetailDto>(itemDto);
 
             return Ok(response);
         } // PutStandard
@@ -106,15 +104,15 @@ namespace Arysoft.ARI.NF48.Api.Controllers
         // DELETE: api/Standards/5
         [HttpDelete]
         [ResponseType(typeof(ApiResponse<bool>))]
-        public async Task<IHttpActionResult> DeleteAsync(Guid id, [FromBody] StandardDeleteDto itemDelDto)
+        public async Task<IHttpActionResult> DeleteAsync(Guid id, [FromBody] StandardDeleteDto itemDeleteDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemDelDto.ID)
+            if (id != itemDeleteDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var item = StandardMapping.ItemDeleteDtoToStandard(itemDelDto);
+            var item = itemDeleteDto.ToStandard();
             await _standardService.DeleteAsync(item);
             var response = new ApiResponse<bool>(true);
 

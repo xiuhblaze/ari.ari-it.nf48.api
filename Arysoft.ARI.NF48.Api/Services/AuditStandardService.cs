@@ -139,7 +139,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             {
                 // Asignando el audit cycle y el standard
                 foundItem.AuditCycleID = item.AuditCycleID.Value;
-                foundItem.StandardID = item.StandardID; //TODO: Probar esto!!!
+                foundItem.StandardID = item.StandardID; // Se queda para acelerar las consultas, debe de ser el mismo que AuditCycle
             }
 
             foundItem.Step = item.Step;

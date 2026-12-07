@@ -5,6 +5,23 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class AuditStandardSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string StandardName { get; set; }
+
+        public string AuditCycleName { get; set; }
+
+        public AuditStepType? Step { get; set; }
+
+        public StatusType StandardStatus { get; set; }
+
+        public StatusType OrganizationStandardStatus { get; set; }
+
+        public StatusType Status { get; set; }
+    } // AuditStandardSummaryDto
+
     public class AuditStandardListDto
     {
         public Guid ID { get; set; }

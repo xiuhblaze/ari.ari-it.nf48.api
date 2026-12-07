@@ -1,11 +1,7 @@
 ﻿using Arysoft.ARI.NF48.Api.Enumerations;
 using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Security.Policy;
-using System.Web;
 
 namespace Arysoft.ARI.NF48.Api.Mappings
 {
@@ -61,12 +57,43 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                 Auditors = item.AuditorStandards != null
                     ? AuditorStandardMapping.AuditorStandardToListDto(item.AuditorStandards
                         .Where(aus => aus.Status >= StatusType.Nothing)).ToList()
-                    : null
+                    : null,
+                Organizations = item.OrganizationStandards.Select(os => os.ToSummaryDto()).ToList()
             };
 
             // TODO: Falta incluir OrganizationStandards pero como OrganizationStandardSummary
 
         } // ToDetailDto
+
+        public static Standard ToStandard(this StandardCreateDto itemDto)
+        {
+            return new Standard
+            {
+                UpdatedUser = itemDto.UpdatedUser
+            };
+        } // ToStandard
+
+        public static Standard ToStandard(this StandardUpdateDto itemDto)
+        {
+            return new Standard
+            {
+                ID = itemDto.ID,
+                Name = itemDto.Name,
+                Description = itemDto.Description,
+                StandardBase = itemDto.StandardBase,
+                Status = itemDto.Status,
+                UpdatedUser = itemDto.UpdatedUser
+            };
+        } // ToStandard
+
+        public static Standard ToStandard(this StandardDeleteDto itemDto)
+        {
+            return new Standard
+            {
+                ID = itemDto.ID,
+                UpdatedUser = itemDto.UpdatedUser
+            };
+        } // ToStandard
 
     } // StandardMapper
 }

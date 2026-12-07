@@ -6,6 +6,21 @@ using Arysoft.ARI.NF48.Api.Attributes;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class AuditCycleSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string Name { get; set; }
+
+        public AuditCycleType? CycleType { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public StatusType Status { get; set; }
+    } // AuditCycleSummaryDto
+
     public class AuditCycleItemListDto
     {
         public Guid ID { get; set; }

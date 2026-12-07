@@ -1,15 +1,33 @@
 ﻿using Arysoft.ARI.NF48.Api.Enumerations;
 using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Arysoft.ARI.NF48.Api.Mappings
 {
     public static class AuditStandardMapper
     {
+        public static AuditStandardSummaryDto ToSummaryDto(
+            this AuditStandard item,
+            StatusType organizationStandardStatus)
+        {
+            return new AuditStandardSummaryDto
+            { 
+                ID = item.ID,
+                StandardName = item.Standard != null
+                    ? item.Standard.Name
+                    : string.Empty,
+                AuditCycleName = item.AuditCycle != null
+                    ? item.AuditCycle.Name
+                    : string.Empty,
+                Step = item.Step,
+                StandardStatus = item.Standard != null
+                    ? item.Standard.Status
+                    : StatusType.Nothing,
+                OrganizationStandardStatus = organizationStandardStatus,
+                Status = item.Status
+            };
+        } // ToSummaryDto
+
         public static AuditStandardListDto ToListDto(
             this AuditStandard item,
             StatusType organizationStandardStatus)
@@ -43,5 +61,6 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         } // ToListDto
 
         // public static AuditStandardDetailDto 
+
     }
 }

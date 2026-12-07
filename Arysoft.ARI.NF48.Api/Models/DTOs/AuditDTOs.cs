@@ -5,6 +5,25 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class AuditSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string OrganizationName { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public AuditStatusType Status { get; set; }
+
+        public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
+
+        public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
+
+        public bool HasAlerts { get; set; }
+    } // AuditSummaryDto
+
     public class AuditListDto
     {
         public Guid ID { get; set; }
@@ -37,21 +56,67 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public string AuditCycleName { get; set; }
 
-        public int AuditorsCount { get; set; }
+        public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
 
-        public IEnumerable<AuditAuditorItemListDto> Auditors { get; set; }
-
-        public IEnumerable<AuditStandardItemListDto> Standards { get; set; }
+        public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
 
         public int DocumentsCount { get; set; }
 
         public int NotesCount { get; set; }
 
         public int SitesCount { get; set; }
-    }
+    } // AuditListDto
+
+    public class AuditDetailDto
+    {
+        public Guid ID;
+
+        public Guid? OrganizationID { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public bool? IsMultisite { get; set; }
+
+        public bool? HasNonConformities { get; set; }
+
+        public string Days { get; set; }
+
+        public bool? IncludeSaturday { get; set; }
+
+        public bool? IncludeSunday { get; set; }
+
+        public DateTime? StatusChangedDate { get; set; }
+
+        public string ExtraInfo { get; set; }
+
+        public AuditStatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
+
+        public DateTime Updated { get; set; }
+
+        public string UpdatedUser { get; set; }
+
+        // RELATIONS
+
+        public OrganizationSummaryDto Organization { get; set; }
+
+        public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
+
+        // public IReadOnlyList<AuditDocumentSummaryDto> Documents { get; set }
+
+        public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
+
+        public IEnumerable<SiteItemListDto> Sites { get; set; }
+
+        public IReadOnlyList<NoteItemDto> Notes { get; set; }
+    } // AuditDetailDto
 
     // OLD DTOs
 
+    [Obsolete("Sustituir por AuditListDto", false)]
     public class AuditItemListDto
     {
         public Guid ID { get; set; }
@@ -98,6 +163,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
     } // AuditItemListDto
 
+    [Obsolete("Sustituir por AuditDetailDto", false)]
     public class AuditItemDetailDto
     { 
         public Guid ID { get; set; }
@@ -149,6 +215,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public IEnumerable<SiteItemListDto> Sites { get; set; }
     } // AuditItemDetailDto
 
+    [Obsolete("Sustituir por AuditCreateDto", false)]
     public class AuditPostDto
     {
         [Required]
@@ -159,6 +226,17 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string UpdatedUser { get; set; }
     } // AuditPostDto
 
+    public class AuditCreateDto
+    {
+        [Required]
+        public Guid OrganizationID { get; set; }
+
+        [Required]
+        [StringLength(50)]
+        public string UpdatedUser { get; set; }
+    } // AuditCreateDto
+
+    [Obsolete("Sustituir por AuditUpdateDto", false)]
     public class AuditPutDto
     {
         [Required]
@@ -176,6 +254,39 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public bool? IsMultisite { get; set; }
 
         //public bool? HasWitness { get; set; }
+
+        [StringLength(5)]
+        public string Days { get; set; }
+
+        public bool? IncludeSaturday { get; set; }
+
+        public bool? IncludeSunday { get; set; }
+
+        [StringLength(1000)]
+        public string ExtraInfo { get; set; }
+
+        [Required]
+        public AuditStatusType Status { get; set; }
+
+        [Required]
+        [StringLength(50)]
+        public string UpdatedUser { get; set; }
+    } // AuditPutDto
+
+    public class AuditUpdateDto
+    {
+        [Required]
+        public Guid ID { get; set; }
+
+        [Required]
+        public DateTime? StartDate { get; set; }
+
+        [Required]
+        public DateTime? EndDate { get; set; }
+
+        public bool? IsMultisite { get; set; }
+
+        public bool? HasNonConformities { get; set; }
 
         [StringLength(5)]
         public string Days { get; set; }

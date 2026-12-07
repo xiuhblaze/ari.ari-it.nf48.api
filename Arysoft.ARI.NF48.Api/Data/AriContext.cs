@@ -52,6 +52,7 @@ namespace Arysoft.ARI.NF48.Api.Data
             AuditDocumentConfiguration.Configure(modelBuilder);
             AuditStandardConfiguration.Configure(modelBuilder);
             AuditAuditorConfiguration.Configure(modelBuilder);
+            DocumentRuleConfiguration.Configure(modelBuilder);
 
             // Catálogos
             CalendarBlockConfiguration.Configure(modelBuilder);
