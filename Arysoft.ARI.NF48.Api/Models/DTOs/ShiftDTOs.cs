@@ -5,7 +5,24 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
-    public class ShiftItemListDto
+    public class ShiftSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public ShiftType? Type { get; set; }
+
+        public int? WorkersOnSite { get; set; }
+
+        public int? WorkersOffSite { get; set; }
+
+        public int? TotalWorkers { get; set; }
+
+        public string ActivitiesDescription { get; set; }
+
+        public StatusType Status { get; set; }
+    } // ShiftSummaryDto
+
+    public class ShiftListDto
     {
         public Guid ID { get; set; }
 
@@ -34,7 +51,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public int NotesCount { get; set; }
     } // ShiftItemListDto
 
-    public class ShiftItemDetailDto
+    public class ShiftDetailDto
     {
         public Guid ID { get; set; }
 
@@ -72,29 +89,30 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public SiteItemListDto Site { get; set; }
 
-        public ICollection<NoteItemDto> Notes { get; set; }
+        public IReadOnlyList<NoteItemDto> Notes { get; set; }
     } // ShiftItemDetailDto
 
-    public class ShiftPostDto
+    public class ShiftCreateDto
     {
-        [Required]
-        public Guid SiteID { get; set; }
+        [Required(ErrorMessage = "Site ID is required")]
+        public Guid? SiteID { get; set; }
 
         [Required]
         [StringLength(50)]
         public string UpdatedUser { get; set; }
     }
 
-    public class ShiftPutDto
+    public class ShiftUpdateDto
     {
         [Required(ErrorMessage = "ID is required")]
-        public Guid ID { get; set; }
+        public Guid? ID { get; set; }
 
         [Required]
-        public ShiftType Type { get; set; }
+        [EnumDataType(typeof(ShiftType))]
+        public ShiftType? Type { get; set; }
 
         [Required(ErrorMessage = "The number of employees is required")]
-        public int WorkersOnSite { get; set; }
+        public int? WorkersOnSite { get; set; }
 
         public int? WorkersOffSite { get; set; }
 
@@ -115,7 +133,8 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string ExtraInfo { get; set; }
 
         [Required]
-        public StatusType Status { get; set; }
+        [EnumDataType(typeof(StatusType))]
+        public StatusType? Status { get; set; }
 
         [Required]
         [StringLength(50)]
@@ -124,8 +143,8 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
     public class ShiftDeleteDto
     {
-        [Required]
-        public Guid ID { get; set; }
+        [Required(ErrorMessage = "ID is required")]
+        public Guid? ID { get; set; }
 
         [Required]
         [StringLength(50)]

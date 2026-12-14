@@ -8,38 +8,50 @@ namespace Arysoft.ARI.NF48.Api.Mappings
 {
     public static class AuditMapper
     {
-        public static AuditSummaryDto ToSummaryDto(
-            this Audit item,
-            IEnumerable<OrganizationStandard> organizationStandards)
+        public static AuditSummaryDto ToSummaryDto(this Audit item)
         {
             return new AuditSummaryDto
-            { 
+            {
                 ID = item.ID,
                 OrganizationName = item.Organization?.Name ?? string.Empty,
                 StartDate = item.StartDate,
                 EndDate = item.EndDate,
                 Status = item.Status,
-                Standards = item.AuditStandards != null
-                    ? item.AuditStandards.Select(x => {
-                        var organizationStandard = organizationStandards
-                            .Where(os => os.StandardID == x.StandardID)
-                            .FirstOrDefault();
-                        return x.ToSummaryDto(organizationStandard.Status);
-                    }).ToList()
-                    : new List<AuditStandardSummaryDto>(),
-                Auditors = item.AuditAuditors != null 
-                    ? item.AuditAuditors.Select(x =>
-                    {
-                        var standardNames = x.AuditStandards
-                            .Where(ads => ads.Status == StatusType.Active)
-                            .Select(ads => ads.Standard?.Name ?? string.Empty)
-                            .ToList();
-                        return x.ToSummary(standardNames ?? new List<string>());
-                    }).ToList() 
-                    : new List<AuditAuditorSummaryDto>(),
                 HasAlerts = false
             };
         } // ToSummaryDto
+        //public static AuditSummaryDto ToSummaryDto(
+        //    this Audit item,
+        //    IEnumerable<OrganizationStandard> organizationStandards)
+        //{
+        //    return new AuditSummaryDto
+        //    { 
+        //        ID = item.ID,
+        //        OrganizationName = item.Organization?.Name ?? string.Empty,
+        //        StartDate = item.StartDate,
+        //        EndDate = item.EndDate,
+        //        Status = item.Status,
+        //        Standards = item.AuditStandards != null
+        //            ? item.AuditStandards.Select(x => {
+        //                var organizationStandard = organizationStandards
+        //                    .Where(os => os.StandardID == x.StandardID)
+        //                    .FirstOrDefault();
+        //                return x.ToSummaryDto(organizationStandard.Status);
+        //            }).ToList()
+        //            : new List<AuditStandardSummaryDto>(),
+        //        Auditors = item.AuditAuditors != null 
+        //            ? item.AuditAuditors.Select(x =>
+        //            {
+        //                var standardNames = x.AuditStandards
+        //                    .Where(ads => ads.Status == StatusType.Active)
+        //                    .Select(ads => ads.Standard?.Name ?? string.Empty)
+        //                    .ToList();
+        //                return x.ToSummary(standardNames ?? new List<string>());
+        //            }).ToList() 
+        //            : new List<AuditAuditorSummaryDto>(),
+        //        HasAlerts = false
+        //    };
+        //} // ToSummaryDto
 
         public static AuditListDto ToListDto(
             this Audit item,
@@ -83,13 +95,16 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                     }).ToList()
                     : new List<AuditAuditorSummaryDto>(),
                 Standards = item.AuditStandards != null
-                    ? item.AuditStandards.Select(x => {
+                    ? item.AuditStandards.Select(x =>
+                    {
                         var organizationStandard = organizationStandards
                             .Where(os => os.StandardID == x.StandardID)
                             .FirstOrDefault();
                         return x.ToSummaryDto(organizationStandard.Status);
                     }).ToList()
                     : new List<AuditStandardSummaryDto>(),
+                //Standards = item.AuditStandards?
+                //    .Select(i => i.ToSummaryDto()).ToList(),
                 SitesCount = item.Sites != null
                     ? item.Sites.Where(s =>
                         s.Status != StatusType.Nothing
@@ -133,15 +148,18 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                             .ToList();
                         return x.ToSummary(standardNames ?? new List<string>());
                     }).ToList()
-                    : new List<AuditAuditorSummaryDto>(),
+                    : null,
+                Documents = item.AuditDocuments != null
+                    ? item.AuditDocuments.Select(i => i.ToSummaryDto()).ToList() 
+                    : null,
                 Standards = item.AuditStandards != null
                     ? item.AuditStandards.Select(x => {
                         var organizationStandard = organizationStandards
                             .Where(os => os.StandardID == x.StandardID)
                             .FirstOrDefault();
-                        return x.ToSummaryDto(organizationStandard.Status);
+                        return x.ToListDto(organizationStandard.Status);
                     }).ToList()
-                    : new List<AuditStandardSummaryDto>(),
+                    : null,
                 Sites = item.Sites != null
                     ? SiteMapping.SiteToListDto(item.Sites.Where(s =>
                         s.Status != StatusType.Nothing

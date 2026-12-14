@@ -27,7 +27,9 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             if (ownerType == DocumentRuleOwnerType.Nothing) return false;
 
             var response = _model
-                .Where(m => m.Status == StatusType.Active || m.Status == StatusType.Inactive);
+                .Where(m => 
+                    m.DocumentOwnerType == ownerType &&
+                    (m.Status == StatusType.Active || m.Status == StatusType.Inactive));
 
             if (ownerType == DocumentRuleOwnerType.AuditCycleDocument)
             {

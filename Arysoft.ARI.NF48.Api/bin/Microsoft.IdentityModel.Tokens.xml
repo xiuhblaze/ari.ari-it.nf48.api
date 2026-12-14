@@ -92,6 +92,20 @@
             When enabled, the XML type attribute will be capitalized (XML) for saml configurations.
             </summary>
         </member>
+        <member name="F:Microsoft.IdentityModel.Tokens.AppContextSwitches.EnableCompositeMLDsaDraftSwitch">
+            <summary>
+            When enabled, allows validation of tokens signed with Composite ML-DSA algorithms.
+            This is a draft feature based on an unstable pre-RFC specification
+            (draft-ietf-jose-pq-composite-sigs). Disabled by default. Wire format may change
+            in future spec revisions; enable only in controlled environments.
+            </summary>
+            <remarks>
+            Unlike other switches, this property is not cached — it reads the current
+            AppContext switch value on every call. This allows the switch to be toggled
+            dynamically at runtime (e.g. by a remote feature flag) without requiring a
+            process restart.
+            </remarks>
+        </member>
         <member name="M:Microsoft.IdentityModel.Tokens.AppContextSwitches.ResetAllSwitches">
             <summary>
             Used for testing to reset all switches to its default value.
@@ -768,6 +782,58 @@
             <typeparam name="T">The type of the elements in the <paramref name="enumerable"/>.</typeparam>
             <param name="enumerable">The <see cref="T:System.Collections.Generic.IEnumerable`1"/> to be checked.</param>
             <returns>True if the <paramref name="enumerable"/> is null or contains no elements; otherwise, false.</returns>
+        </member>
+        <member name="T:Microsoft.IdentityModel.Tokens.CompositeMLDsaAdapter">
+            <summary>
+            Provides helper methods for creating and cloning <see cref="T:System.Security.Cryptography.CompositeMLDsa"/> instances from JWK parameters.
+            </summary>
+            <remarks>
+            This adapter implements the key and signature encoding defined in
+            <c>draft-ietf-jose-pq-composite-sigs-01</c>. The composite key and signature
+            are treated as opaque byte sequences; encoding details are handled internally
+            by the .NET <see cref="T:System.Security.Cryptography.CompositeMLDsa"/> API.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.CompositeMLDsaAdapter.CreateCompositeMLDsa(Microsoft.IdentityModel.Tokens.JsonWebKey,System.Boolean)">
+            <summary>
+            Creates a <see cref="T:System.Security.Cryptography.CompositeMLDsa"/> instance from a <see cref="T:Microsoft.IdentityModel.Tokens.JsonWebKey"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.CompositeMLDsaAdapter.GetCompositeMLDsaAlgorithm(System.String)">
+            <summary>
+            Maps a JOSE algorithm string to the corresponding <see cref="T:System.Security.Cryptography.CompositeMLDsaAlgorithm"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.CompositeMLDsaAdapter.CloneCompositeMLDsa(System.Security.Cryptography.CompositeMLDsa,System.Boolean)">
+            <summary>
+            Creates an independent clone of a <see cref="T:System.Security.Cryptography.CompositeMLDsa"/> instance by re-importing key material.
+            Returns <see langword="null"/> if the key is non-exportable (e.g., HSM-backed).
+            </summary>
+        </member>
+        <member name="T:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey">
+            <summary>
+            Represents a Composite ML-DSA security key combining ML-DSA with a traditional algorithm (ECDSA).
+            </summary>
+            <remarks>
+            This type is internal because the JOSE composite spec (draft-ietf-jose-pq-composite-sigs)
+            is pre-RFC and the BCL <see cref="P:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey.CompositeMLDsa"/> type is [Experimental].
+            It will be promoted to public when both are stable.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey.KeySize">
+            <summary>
+            Gets the composite public key size in bits.
+            </summary>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey.GetAlgorithmName(System.Security.Cryptography.CompositeMLDsaAlgorithm)">
+            <summary>
+            Gets the JOSE algorithm name for the specified <see cref="T:System.Security.Cryptography.CompositeMLDsaAlgorithm"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey.GetPublicKeySizeInBytes(System.Security.Cryptography.CompositeMLDsaAlgorithm)">
+            <summary>
+            Returns the composite public key size in bytes for a given <see cref="T:System.Security.Cryptography.CompositeMLDsaAlgorithm"/>.
+            </summary>
         </member>
         <member name="T:Microsoft.IdentityModel.Tokens.CompressionAlgorithms">
             <summary>
@@ -1509,7 +1575,11 @@
             <param name="securityToken">The <see cref="T:Microsoft.IdentityModel.Tokens.SecurityToken"/> being validated.</param>
             <param name="validationParameters">The <see cref="T:Microsoft.IdentityModel.Tokens.TokenValidationParameters"/> to be used for validating the token.</param>
             <returns>A task that represents the asynchronous operation, containing the validated issuer to use when creating claims.</returns>
-            <remarks>The delegate should return a non-null string that represents the issuer. If null, a default value will be used. <see cref="T:Microsoft.IdentityModel.Tokens.IssuerValidatorAsync"/> will be called before <see cref="T:Microsoft.IdentityModel.Tokens.IssuerSigningKeyValidatorUsingConfiguration"/> or <see cref="T:Microsoft.IdentityModel.Tokens.IssuerSigningKeyValidator"/> if set.</remarks>
+            <remarks>
+            The delegate should return a non-null string that represents the issuer. If null, a default value will be used.
+            When set on <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorAsync"/>, this delegate takes precedence over
+            <see cref="T:Microsoft.IdentityModel.Tokens.IssuerValidatorUsingConfiguration"/> and <see cref="T:Microsoft.IdentityModel.Tokens.IssuerValidator"/>.
+            </remarks>
         </member>
         <member name="T:Microsoft.IdentityModel.Tokens.LifetimeValidator">
             <summary>
@@ -5073,6 +5143,12 @@
             The default is <c>true</c>.
             </summary>
         </member>
+        <member name="P:Microsoft.IdentityModel.Tokens.Experimental.ValidationParameters.IgnoreCaseWhenValidatingAudience">
+            <summary>
+            Gets or sets a boolean that controls if case is ignored when validating the audience.
+            The default is <c>false</c>, meaning audience comparison is case-sensitive (ordinal).
+            </summary>
+        </member>
         <member name="P:Microsoft.IdentityModel.Tokens.Experimental.ValidationParameters.IncludeTokenOnFailedValidation">
             <summary>
             Gets or sets the flag that indicates whether to include the <see cref="T:Microsoft.IdentityModel.Tokens.SecurityToken"/> when the validation fails.
@@ -6281,6 +6357,11 @@
         <member name="M:Microsoft.IdentityModel.Tokens.JsonWebKeyConverter.ConvertFromMlDsaSecurityKey(Microsoft.IdentityModel.Tokens.MlDsaSecurityKey)">
             <summary>
             Converts an <see cref="T:Microsoft.IdentityModel.Tokens.MlDsaSecurityKey"/> into a <see cref="T:Microsoft.IdentityModel.Tokens.JsonWebKey"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.IdentityModel.Tokens.JsonWebKeyConverter.ConvertFromCompositeMLDsaSecurityKey(Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey)">
+            <summary>
+            Converts a <see cref="T:Microsoft.IdentityModel.Tokens.CompositeMLDsaSecurityKey"/> into a <see cref="T:Microsoft.IdentityModel.Tokens.JsonWebKey"/>.
             </summary>
         </member>
         <member name="T:Microsoft.IdentityModel.Tokens.JsonWebKeyECTypes">
@@ -7780,6 +7861,12 @@
             The default is <c>true</c>.
             </summary>
         </member>
+        <member name="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IgnoreCaseWhenValidatingAudience">
+            <summary>
+            Gets or sets a boolean that controls if case is ignored when validating the audience.
+            The default is <c>false</c>, meaning audience comparison is case-sensitive (ordinal).
+            </summary>
+        </member>
         <member name="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IncludeTokenOnFailedValidation">
             <summary>
             Gets or sets the flag that indicates whether to include the <see cref="T:Microsoft.IdentityModel.Tokens.SecurityToken"/> when the validation fails.
@@ -7864,18 +7951,20 @@
             This means that no default 'issuer' validation will occur.
             Even if <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.ValidateIssuer"/> is false, this delegate will still be called.
             If both <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorUsingConfiguration"/> and <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidator"/> are set, IssuerValidatorUsingConfiguration takes
-            priority. 
+            priority. <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorAsync"/> takes precedence over both delegates.
             </remarks>
         </member>
         <member name="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorAsync">
             <summary>
-            Gets or sets a delegate that will be used to validate the issuer of the token.
+            Gets or sets a delegate that will be used to asynchronously validate the issuer of the token.
             </summary>
             <remarks>
             If set, this delegate will be called to validate the 'issuer' of the token, instead of default processing.
             This means that no default 'issuer' validation will occur.
             Even if <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.ValidateIssuer"/> is false, this delegate will still be called.
             IssuerValidatorAsync takes precedence over <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorUsingConfiguration"/> and <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidator"/>.
+            The asynchronous validation path in <c>Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler</c>
+            awaits this delegate. Synchronous token-validation paths block until the asynchronous operation completes.
             </remarks>
         </member>
         <member name="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorUsingConfiguration">
@@ -7888,7 +7977,7 @@
             Even if <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.ValidateIssuer"/> is false, this delegate will still be called.
             This delegate should be used if properties from the configuration retrieved from the authority are necessary to validate the issuer.
             If both <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorUsingConfiguration"/> and <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidator"/> are set, IssuerValidatorUsingConfiguration takes
-            priority.
+            priority. <see cref="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.IssuerValidatorAsync"/> takes precedence over both delegates.
             </remarks>
         </member>
         <member name="P:Microsoft.IdentityModel.Tokens.TokenValidationParameters.TransformBeforeSignatureValidation">

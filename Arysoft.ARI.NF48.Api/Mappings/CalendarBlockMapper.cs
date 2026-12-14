@@ -68,16 +68,16 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {   
             return new CalendarBlock
             {
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 OwnerID = itemDto.OwnerID,
                 BlockType = itemDto.BlockType,
                 Description = itemDto.Description,
                 StartDate = itemDto.StartDate,
                 EndDate = itemDto.EndDate,
                 OwnerType = itemDto.OwnerType,
-                AllowOverride= itemDto.AllowOverride,
+                AllowOverride= itemDto.AllowOverride.Value,
                 ExtraInfo = itemDto.ExtraInfo,
-                Status = itemDto.Status,
+                Status = itemDto.Status.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemUpdateDtoToCalendarBlock
@@ -86,7 +86,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new CalendarBlock
             {
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemDeleteDtoToCalendarBlock

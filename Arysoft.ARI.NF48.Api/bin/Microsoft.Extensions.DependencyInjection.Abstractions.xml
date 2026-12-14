@@ -97,6 +97,43 @@
         <member name="M:Microsoft.Extensions.DependencyInjection.AsyncServiceScope.DisposeAsync">
             <inheritdoc />
         </member>
+        <member name="T:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider">
+            <summary>
+            Provides an <see cref="T:System.IServiceProvider"/> that contains no application services.
+            </summary>
+            <remarks>
+            <para>
+            Like the <see cref="T:System.IServiceProvider"/> returned by <c>new ServiceCollection().BuildServiceProvider()</c>,
+            this provider still exposes the built-in services (<see cref="T:System.IServiceProvider"/>,
+            <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceScopeFactory"/>, <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceProviderIsService"/> and
+            <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceProviderIsKeyedService"/>) and resolves requests for
+            <see cref="T:System.Collections.Generic.IEnumerable`1"/> to an empty sequence.
+            </para>
+            <para>
+            Use <see cref="P:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Instance"/> to access the shared singleton instead of writing a custom empty provider.
+            </para>
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Instance">
+            <summary>
+            Gets the shared <see cref="T:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider"/> instance.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.System#IServiceProvider#GetService(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Microsoft#Extensions#DependencyInjection#IKeyedServiceProvider#GetKeyedService(System.Type,System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Microsoft#Extensions#DependencyInjection#IKeyedServiceProvider#GetRequiredKeyedService(System.Type,System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Microsoft#Extensions#DependencyInjection#IServiceProviderIsService#IsService(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.EmptyServiceProvider.Microsoft#Extensions#DependencyInjection#IServiceProviderIsKeyedService#IsKeyedService(System.Type,System.Object)">
+            <inheritdoc />
+        </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions">
             <summary>
             Extension methods for adding and removing services to an <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection" />.
@@ -141,6 +178,7 @@
             </summary>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)">
             <summary>
@@ -151,6 +189,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
             <summary>
@@ -161,6 +200,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -169,6 +209,7 @@
             </summary>
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -179,6 +220,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
             <summary>
@@ -189,6 +231,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)">
             <summary>
@@ -197,6 +240,7 @@
             </summary>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)">
             <summary>
@@ -207,6 +251,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
             <summary>
@@ -217,6 +262,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -225,6 +271,7 @@
             </summary>
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -235,6 +282,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
             <summary>
@@ -245,6 +293,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)">
             <summary>
@@ -253,6 +302,7 @@
             </summary>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)">
             <summary>
@@ -263,6 +313,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
             <summary>
@@ -273,6 +324,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -281,6 +333,7 @@
             </summary>
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
             <summary>
@@ -291,6 +344,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,``0)">
             <summary>
@@ -301,6 +355,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="instance">The instance of the service to add.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,``0)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
             <summary>
@@ -311,6 +366,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddEnumerable(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.DependencyInjection.ServiceDescriptor)">
             <summary>
@@ -382,6 +438,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
             <summary>
@@ -393,6 +450,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
             <summary>
@@ -404,6 +462,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -413,6 +472,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -424,6 +484,7 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
             <summary>
@@ -435,6 +496,7 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
             <summary>
@@ -444,6 +506,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
             <summary>
@@ -455,6 +518,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
             <summary>
@@ -466,6 +530,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -475,6 +540,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -486,6 +552,7 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
             <summary>
@@ -497,6 +564,7 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
             <summary>
@@ -506,6 +574,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
             <summary>
@@ -517,6 +586,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationType">The implementation type of the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
             <summary>
@@ -528,6 +598,7 @@
             <param name="service">The type of the service to register.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -537,6 +608,7 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -548,6 +620,7 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,``0)">
             <summary>
@@ -559,6 +632,7 @@
             <param name="collection">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
             <param name="instance">The instance of the service to add.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,``0)"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
             <summary>
@@ -570,6 +644,7 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.</param>
             <param name="serviceKey">The service key.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
+            <seealso cref="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.RemoveAllKeyed``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
             <summary>
@@ -712,7 +787,7 @@
             </summary>
             <remarks>
             The <see cref="M:System.IDisposable.Dispose"/> method ends the scope lifetime. Once Dispose
-            is called, any scoped services that have been resolved from
+            is called, any scoped services and any transient services that have been resolved from
             <see cref="P:Microsoft.Extensions.DependencyInjection.IServiceScope.ServiceProvider"/> will be
             disposed.
             </remarks>
@@ -736,9 +811,9 @@
             </summary>
             <returns>
             An <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceScope"/> controlling the
-            lifetime of the scope. Once this is disposed, any scoped services that have been resolved
-            from the <see cref="P:Microsoft.Extensions.DependencyInjection.IServiceScope.ServiceProvider"/>
-            will also be disposed.
+            lifetime of the scope. Once this is disposed, any scoped services and any transient services
+            that have been resolved from the
+            <see cref="P:Microsoft.Extensions.DependencyInjection.IServiceScope.ServiceProvider"/> will also be disposed.
             </returns>
         </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.ISupportRequiredService">
@@ -837,6 +912,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
@@ -849,6 +929,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -861,6 +946,11 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)">
@@ -871,6 +961,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -881,6 +976,11 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
@@ -893,6 +993,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``1})">
@@ -907,6 +1012,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)">
@@ -919,6 +1029,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
@@ -931,6 +1046,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -943,6 +1063,11 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)">
@@ -953,6 +1078,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -963,6 +1093,11 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
@@ -975,6 +1110,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``1})">
@@ -989,6 +1129,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Type)">
@@ -1001,6 +1146,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Func{System.IServiceProvider,System.Object})">
@@ -1013,6 +1163,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -1025,6 +1180,11 @@
             <typeparam name="TImplementation">The type of the implementation to use.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)">
@@ -1035,6 +1195,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
@@ -1045,6 +1210,11 @@
             <typeparam name="TService">The type of the service to add.</typeparam>
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``0})">
@@ -1057,6 +1227,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,``1})">
@@ -1071,6 +1246,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
@@ -1083,6 +1263,11 @@
             <param name="serviceType">The type of the service to register.</param>
             <param name="implementationInstance">The instance of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,``0)">
@@ -1094,6 +1279,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="implementationInstance">The instance of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type has already been registered.
+            When multiple registrations exist, <see cref="M:System.IServiceProvider.GetService(System.Type)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetServices``1(System.IServiceProvider)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
@@ -1107,6 +1297,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
@@ -1120,6 +1315,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1133,6 +1333,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
@@ -1144,6 +1349,11 @@
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1155,6 +1365,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
@@ -1168,6 +1383,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedTransient``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``1})">
@@ -1183,6 +1403,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Transient"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
@@ -1196,6 +1421,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
@@ -1209,6 +1439,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1222,6 +1457,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
@@ -1233,6 +1473,11 @@
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1244,6 +1489,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
@@ -1257,6 +1507,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedScoped``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``1})">
@@ -1272,6 +1527,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Scoped"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Type)">
@@ -1285,6 +1545,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationType">The implementation type of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Func{System.IServiceProvider,System.Object,System.Object})">
@@ -1298,6 +1563,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1311,6 +1581,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object)">
@@ -1322,6 +1597,11 @@
             <param name="serviceType">The type of the service to register and the implementation to use.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object)">
@@ -1333,6 +1613,11 @@
             <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the service to.</param>
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``0})">
@@ -1346,6 +1631,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,System.Func{System.IServiceProvider,System.Object,``1})">
@@ -1361,6 +1651,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationFactory">The factory that creates the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type,System.Object,System.Object)">
@@ -1374,6 +1669,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationInstance">The instance of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddKeyedSingleton``1(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Object,``0)">
@@ -1386,6 +1686,11 @@
             <param name="serviceKey">The <see cref="P:Microsoft.Extensions.DependencyInjection.ServiceDescriptor.ServiceKey"/> of the service.</param>
             <param name="implementationInstance">The instance of the service.</param>
             <returns>A reference to this instance after the operation has completed.</returns>
+            <remarks>
+            This method always adds a new registration to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, even if a service of the same type and key has already been registered.
+            When multiple registrations exist for the same type and key, <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedService``1(System.IServiceProvider,System.Object)"/> returns the last registered service.
+            Use <see cref="M:Microsoft.Extensions.DependencyInjection.ServiceProviderKeyedServiceExtensions.GetKeyedServices``1(System.IServiceProvider,System.Object)"/> to retrieve all registered services.
+            </remarks>
             <seealso cref="F:Microsoft.Extensions.DependencyInjection.ServiceLifetime.Singleton"/>
         </member>
         <member name="T:Microsoft.Extensions.DependencyInjection.ServiceDescriptor">
@@ -2543,77 +2848,6 @@
             Initializes a new instance of the <see cref="T:System.Runtime.CompilerServices.CompilerLoweringPreserveAttribute"/> class.
             </summary>
         </member>
-        <member name="T:System.Runtime.InteropServices.LibraryImportAttribute">
-            <summary>
-            Attribute used to indicate a source generator should create a function for marshalling
-            arguments instead of relying on the runtime to generate an equivalent marshalling function at run-time.
-            </summary>
-            <remarks>
-            This attribute is meaningless if the source generator associated with it is not enabled.
-            The current built-in source generator only supports C# and only supplies an implementation when
-            applied to static, partial, non-generic methods.
-            </remarks>
-        </member>
-        <member name="M:System.Runtime.InteropServices.LibraryImportAttribute.#ctor(System.String)">
-            <summary>
-            Initializes a new instance of the <see cref="T:System.Runtime.InteropServices.LibraryImportAttribute"/>.
-            </summary>
-            <param name="libraryName">Name of the library containing the import.</param>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.LibraryName">
-            <summary>
-            Gets the name of the library containing the import.
-            </summary>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.EntryPoint">
-            <summary>
-            Gets or sets the name of the entry point to be called.
-            </summary>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshalling">
-            <summary>
-            Gets or sets how to marshal string arguments to the method.
-            </summary>
-            <remarks>
-            If this field is set to a value other than <see cref="F:System.Runtime.InteropServices.StringMarshalling.Custom" />,
-            <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType" /> must not be specified.
-            </remarks>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType">
-            <summary>
-            Gets or sets the <see cref="T:System.Type"/> used to control how string arguments to the method are marshalled.
-            </summary>
-            <remarks>
-            If this field is specified, <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshalling" /> must not be specified
-            or must be set to <see cref="F:System.Runtime.InteropServices.StringMarshalling.Custom" />.
-            </remarks>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.SetLastError">
-            <summary>
-            Gets or sets whether the callee sets an error (SetLastError on Windows or errno
-            on other platforms) before returning from the attributed method.
-            </summary>
-        </member>
-        <member name="T:System.Runtime.InteropServices.StringMarshalling">
-            <summary>
-            Specifies how strings should be marshalled for generated p/invokes
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Custom">
-            <summary>
-            Indicates the user is supplying a specific marshaller in <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType"/>.
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Utf8">
-            <summary>
-            Use the platform-provided UTF-8 marshaller.
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Utf16">
-            <summary>
-            Use the platform-provided UTF-16 marshaller.
-            </summary>
-        </member>
         <member name="P:System.SR.AmbiguousConstructorMatch">
             <summary>Multiple constructors accepting all given argument types have been found in type '{0}'. There should only be one applicable constructor.</summary>
         </member>
@@ -2658,6 +2892,15 @@
         </member>
         <member name="P:System.SR.NonKeyedDescriptorMisuse">
             <summary>This service descriptor is not keyed.</summary>
+        </member>
+        <member name="P:System.SR.NoKeyedServiceRegistered">
+            <summary>No keyed service for type '{0}' using key type '{1}' has been registered.</summary>
+        </member>
+        <member name="P:System.SR.KeyedServiceAnyKeyUsedToResolveService">
+            <summary>KeyedService.AnyKey cannot be used to resolve a single service via {0} or {1}.</summary>
+        </member>
+        <member name="P:System.SR.AotCannotCreateEnumerableValueType">
+            <summary>Unable to create an Enumerable service of type '{0}' because it is a ValueType. Native code to support creating Enumerable services might not be available with native AOT.</summary>
         </member>
         <member name="T:System.ExceptionPolyfills">
             <summary>Provides downlevel polyfills for static methods on Exception-derived types.</summary>

@@ -37,18 +37,18 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                 Type = item.Type,
                 LocationURL = item.LocationURL,
                 Status = item.Status,
-                ShiftsCount = item.Shifts != null 
-                    ? item.Shifts
-                        .Where(i => i.Status != StatusType.Nothing)
-                        .Count() 
-                    : 0,
+                //ShiftsCount = item.Shifts != null 
+                //    ? item.Shifts
+                //        .Where(i => i.Status != StatusType.Nothing)
+                //        .Count() 
+                //    : 0,
                 TotalWorkersOnSite = OrganizationCalculations.GetWorkersOnSite(item),
                 TotalWorkersOffSite = OrganizationCalculations.GetWorkersOffSite(item),
                 TotalWorkers = OrganizationCalculations.GetTotalWorkers(item),
                 Shifts = item.Shifts != null // Para el preview del AppForm
                     ? ShiftMapping.ShiftsToListDto(item.Shifts
                         .Where(i => i.Status != StatusType.Nothing))
-                    : new List<ShiftItemListDto>(),
+                    : null,
             };
         } // SiteToItemListDto
 
@@ -59,7 +59,6 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                 ID = item.ID,
                 OrganizationID = item.OrganizationID,
                 Description = item.Description,
-                //IsMainSite = item.IsMainSite,
                 Address = item.Address,
                 Country = item.Country,
                 Type = item.Type,
@@ -71,34 +70,33 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                 Shifts = item.Shifts != null 
                     ? ShiftMapping.ShiftsToListDto(item.Shifts
                         .Where(i => i.Status != StatusType.Nothing))
-                    : new List<ShiftItemListDto>(),
+                    : null,
                 Organization = item.Organization != null
                     ? await OrganizationMapping.OrganizationToItemListDto(item.Organization)
                     : null
             };
         } // SiteToItemDetailDto
 
-        public static Site ItemCreateDtoToSite(SitePostDto itemDto)
+        public static Site ItemCreateDtoToSite(SiteCreateDto itemDto)
         {
             return new Site
             {
-                OrganizationID = itemDto.OrganizationID,
+                OrganizationID = itemDto.OrganizationID.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemCreateDtoToSite
 
-        public static Site ItemEditDtoToSite(SitePutDto itemDto)
+        public static Site ItemEditDtoToSite(SiteUpdateDto itemDto)
         {
             var item = new Site
             { 
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 Description = itemDto.Description,
-                //IsMainSite = itemDto.IsMainSite,
                 Address = itemDto.Address,
                 Country = itemDto.Country,
-                Type = itemDto.Type,
+                Type = itemDto.Type.Value,
                 LocationURL = itemDto.LocationURL,
-                Status = itemDto.Status,
+                Status = itemDto.Status.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
 
@@ -114,7 +112,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new Site
             {
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemDeleteDtoToSite

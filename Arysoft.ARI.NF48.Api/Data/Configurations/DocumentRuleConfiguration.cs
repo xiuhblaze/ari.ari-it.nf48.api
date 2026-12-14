@@ -15,9 +15,9 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
                 .Property(m => m.ID)
                 .HasColumnName("DocumentRuleID");
 
-            modelBuilder.Entity<DocumentRule>()
-                .Property(m => m.DocumentOwnerType)
-                .IsRequired();
+            //modelBuilder.Entity<DocumentRule>()
+            //    .Property(m => m.DocumentOwnerType)
+            //    .IsRequired();
 
             modelBuilder.Entity<DocumentRule>()
                 .Property(m => m.Description)

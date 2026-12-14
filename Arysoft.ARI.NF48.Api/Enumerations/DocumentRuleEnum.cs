@@ -10,11 +10,13 @@
     public enum DocumentRuleOrderType
     {
         Nothing,
-        AuditCycleDocumentType,
-        AuditDocumentType,
+        DocumentOwner,
+        AuditCycleDocument,
+        AuditDocument,
         Status,
-        AuditCycleDocumentTypeDesc,
-        AuditDocumentTypeDesc,
+        DocumentOwnerDesc,
+        AuditCycleDocumentDesc,
+        AuditDocumentDesc,
         StatusDesc
     } // DocumentRuleOrderType
 }

@@ -5,6 +5,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
+    public class OrganizationSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public int? Folio { get; set; }
+
+        public string Name { get; set; }
+
+        public string LogoFile { get; set; }
+
+        public int? FolderFolio { get; set; }
+
+        public OrganizationStatusType Status { get; set; }
+    } // OrganizationSummaryDto
+
     public class OrganizationItemListDto
     {
         public Guid ID { get; set; }
@@ -117,21 +132,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         // public CertificateValidityStatusType CertificatesValidityStatus { get; set; }
     } // OrganizationItemDetailDto
-
-    public class OrganizationSummaryDto
-    {
-        public Guid ID { get; set; }
-
-        public int? Folio { get; set; }
-
-        public string Name { get; set; }
-
-        public string LogoFile { get; set; }
-
-        public int? FolderFolio { get; set; }
-
-        public OrganizationStatusType Status { get; set; }
-    }
 
     public class OrganizationItemProposalDto
     {

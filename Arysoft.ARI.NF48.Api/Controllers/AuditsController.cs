@@ -10,7 +10,6 @@ using Arysoft.ARI.NF48.Api.Services;
 using Arysoft.ARI.NF48.Api.Tools;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -32,20 +31,21 @@ namespace Arysoft.ARI.NF48.Api.Controllers
         // END POINTS
 
         [HttpGet]
-        [ResponseType(typeof(ApiResponse<IEnumerable<AuditSummaryDto>>))]
+        [ResponseType(typeof(ApiResponse<IEnumerable<AuditListDto>>))]
         public async Task<IHttpActionResult> GetAudits([FromUri] AuditQueryFilters filters)
         {
             var items = await _service.Gets(filters);
             var organizationStandards = await _service.GetOrganizationStandardsForAuditsAsync(items);
             var itemDto = items
-                .Select(i => {
+                .Select(i =>
+                {
                     var myOrganizationStandards = organizationStandards
                         .Where(os => os.OrganizationID == i.OrganizationID)
                         .ToList();
-                    return i.ToSummaryDto(myOrganizationStandards);
+                    return i.ToListDto(myOrganizationStandards);
                 })
                 .ToList();
-            var response = new ApiResponse<IEnumerable<AuditSummaryDto>>(itemDto)
+            var response = new ApiResponse<IEnumerable<AuditListDto>>(itemDto)
             {
                 Meta = new Metadata
                 {
@@ -68,7 +68,6 @@ namespace Arysoft.ARI.NF48.Api.Controllers
                 ?? throw new BusinessException("Item not found");
             var audits = new List<Audit> { item };
             var organizationStandards = await _service.GetOrganizationStandardsForAuditsAsync(audits);
-            //var itemDto = await AuditMapping.AuditToItemDetailDto(item);
             var itemDto = item.ToDetailDto(organizationStandards);
             var response = new ApiResponse<AuditDetailDto>(itemDto);
 
@@ -136,53 +135,54 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
         [HttpPost]
         [ResponseType(typeof(ApiResponse<AuditDetailDto>))]
-        public async Task<IHttpActionResult> PostAudit([FromBody] AuditCreateDto itemCreateDto)
+        public async Task<IHttpActionResult> PostAudit([FromBody] AuditCreateDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            var item = itemCreateDto.ToAudit(); 
+            var item = itemDto.ToAudit(); 
             item = await _service.AddAsync(item);
             var audits = new List<Audit> { item };
             var organizationStandards = await _service.GetOrganizationStandardsForAuditsAsync(audits);
 
-            var itemDto = item.ToDetailDto(organizationStandards);
-            var response = new ApiResponse<AuditDetailDto>(itemDto);
+            var createdItemDto = item.ToDetailDto(organizationStandards);
+            var response = new ApiResponse<AuditDetailDto>(createdItemDto);
 
             return Ok(response);
         } // PostAudit
 
+        // PUT: api/Audits/5
         [HttpPut]
         [ResponseType(typeof(ApiResponse<AuditDetailDto>))]
-        public async Task<IHttpActionResult> PutAudit(Guid id, [FromBody] AuditUpdateDto itemUpdateDto)
+        public async Task<IHttpActionResult> PutAudit(Guid id, [FromBody] AuditUpdateDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemUpdateDto.ID)
+            if (id != itemDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var item = itemUpdateDto.ToAudit(); 
+            var item = itemDto.ToAudit();
             item = await _service.UpdateAsync(item);
-            var audits = new List<Audit> { item };
-            var organizationStandards = await _service.GetOrganizationStandardsForAuditsAsync(audits);
-            var itemDto = item.ToDetailDto(organizationStandards);
-            var response = new ApiResponse<AuditDetailDto>(itemDto);
+            var organizationStandards = await _service
+                .GetOrganizationStandardsForAuditsAsync(new List<Audit> { item });
+            var updatedItemDto = item.ToDetailDto(organizationStandards);
+            var response = new ApiResponse<AuditDetailDto>(updatedItemDto);
 
             return Ok(response);
         } // PutAudit
 
         [HttpDelete]
         [ResponseType(typeof(ApiResponse<bool>))]
-        public async Task<IHttpActionResult> DeleteAudit(Guid id, [FromBody] AuditDeleteDto itemDelDto)
+        public async Task<IHttpActionResult> DeleteAudit(Guid id, [FromBody] AuditDeleteDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemDelDto.ID)
+            if (id != itemDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var item = itemDelDto.ToAudit();
+            var item = itemDto.ToAudit();
             await _service.DeleteAsync(item);
             var response = new ApiResponse<bool>(true);
 
@@ -222,5 +222,6 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
             return Ok(response);
         } // DelSite
+
     }
 }

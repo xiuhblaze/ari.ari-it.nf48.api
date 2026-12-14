@@ -17,9 +17,9 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public AuditStatusType Status { get; set; }
 
-        public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
+        //public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
 
-        public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
+        //public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
 
         public bool HasAlerts { get; set; }
     } // AuditSummaryDto
@@ -53,8 +53,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         // RELATIONS
 
         public string OrganizationName { get; set; }
-
-        public string AuditCycleName { get; set; }
 
         public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
 
@@ -105,9 +103,11 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public IReadOnlyList<AuditAuditorSummaryDto> Auditors { get; set; }
 
-        // public IReadOnlyList<AuditDocumentSummaryDto> Documents { get; set }
+        public IReadOnlyList<AuditDocumentSummaryDto> Documents { get; set; }
 
-        public IReadOnlyList<AuditStandardSummaryDto> Standards { get; set; }
+        public IReadOnlyList<AuditStandardListDto> Standards { get; set; }
+
+        public IReadOnlyList<AuditStatusHistory> StatusHistories { get; set; }
 
         public IEnumerable<SiteItemListDto> Sites { get; set; }
 
@@ -332,7 +332,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
     public class StandardStepInAuditCycleDto
     {
-
         [Required] 
         public Guid AuditCycleID { get; set; }
 

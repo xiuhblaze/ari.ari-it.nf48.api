@@ -8,9 +8,9 @@ namespace Arysoft.ARI.NF48.Api.Mappings
 {
     public class ShiftMapping
     {
-        public static IEnumerable<ShiftItemListDto> ShiftsToListDto(IEnumerable<Shift> items)
+        public static IEnumerable<ShiftListDto> ShiftsToListDto(IEnumerable<Shift> items)
         {
-            var itemsDto = new List<ShiftItemListDto>();
+            var itemsDto = new List<ShiftListDto>();
 
             foreach(var item in items)
             {
@@ -20,9 +20,9 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             return itemsDto;
         } // ShiftsToListDto
 
-        public static ShiftItemListDto ShiftToItemListDto(Shift item)
+        public static ShiftListDto ShiftToItemListDto(Shift item)
         {
-            return new ShiftItemListDto
+            return new ShiftListDto
             {
                 ID = item.ID,
                 Type = item.Type,
@@ -42,9 +42,9 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             };
         } // ShiftToItemListDto
 
-        public static ShiftItemDetailDto ShiftToItemDetailDto(Shift item)
+        public static ShiftDetailDto ShiftToItemDetailDto(Shift item)
         {
-            var itemDto = new ShiftItemDetailDto
+            var itemDto = new ShiftDetailDto
             {
                 ID = item.ID,
                 SiteID = item.SiteID,
@@ -76,20 +76,20 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             return itemDto;
         } // ShiftToItemDetailDto
 
-        public static Shift ItemCreateDtoToShift(ShiftPostDto itemDto)
+        public static Shift ItemCreateDtoToShift(ShiftCreateDto itemDto)
         {
             return new Shift
             {
-                SiteID = itemDto.SiteID,
+                SiteID = itemDto.SiteID.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemCreateDtoToShift
 
-        public static Shift ItemEditDtoToShift(ShiftPutDto itemDto)
+        public static Shift ItemEditDtoToShift(ShiftUpdateDto itemDto)
         {
             return new Shift
             {
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 Type = itemDto.Type,
                 WorkersOnSite = itemDto.WorkersOnSite,
                 WorkersOffSite = itemDto.WorkersOffSite,
@@ -99,7 +99,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                 ShiftStart2 = itemDto.ShiftStart2,
                 ShiftEnd2 = itemDto.ShiftEnd2,
                 ExtraInfo = itemDto.ExtraInfo,
-                Status = itemDto.Status,
+                Status = itemDto.Status.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemEditDtoToShift
@@ -108,7 +108,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new Shift
             {
-                ID = itemDto.ID,
+                ID = itemDto.ID.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ItemEditDtoToShift

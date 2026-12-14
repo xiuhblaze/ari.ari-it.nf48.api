@@ -68,10 +68,11 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
     public class CalendarBlockUpdateDto
     {
         [Required]
-        public Guid ID { get; set; }
+        public Guid? ID { get; set; }
 
         public Guid? OwnerID { get; set; }
 
+        [EnumDataType(typeof(CalendarBlockType))]
         public CalendarBlockType? BlockType { get; set; }
 
         [StringLength(250)]
@@ -84,16 +85,18 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public DateTime? EndDate { get; set; }
 
         [Required]
+        [EnumDataType(typeof(CalendarBlockOwnerType))]
         public CalendarBlockOwnerType? OwnerType { get; set; }
 
         [Required]
-        public bool AllowOverride { get; set; }
+        public bool? AllowOverride { get; set; }
 
         [StringLength(500)]
         public string ExtraInfo { get; set; }
 
         [Required]
-        public StatusType Status { get; set; }
+        [EnumDataType(typeof(StatusType))]
+        public StatusType? Status { get; set; }
 
         [Required]
         [StringLength(50)]
@@ -103,7 +106,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
     public class CalendarBlockDeleteDto
     {
         [Required]
-        public Guid ID { get; set; }
+        public Guid? ID { get; set; }
 
         [Required]
         [StringLength(50)]

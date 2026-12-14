@@ -28,7 +28,6 @@ namespace Arysoft.ARI.NF48.Api.Services
         {
             // Query sin ejecutar: todo lo siguiente se traduce a SQL
             var items = _repository.Query();
-            //var items = _repository.Gets();
 
             // Filters
 
@@ -50,22 +49,6 @@ namespace Arysoft.ARI.NF48.Api.Services
             {
                 items = items.Where(e => e.Type == filters.Type);
             }
-
-            // HACK: En modo de prueba, no estoy seguro de vayan afuncionar correctamente
-            // -xB: Creo que ni se necesita jsjsjs
-            //if (filters.ShiftStart != null)
-            //{
-            //    items = items.Where(e => 
-            //        e.ShiftStart <= filters.ShiftStart 
-            //        && e.ShiftEnd >= filters.ShiftStart);
-            //}
-
-            //if (filters.ShiftEnd != null)
-            //{
-            //    items = items.Where(e => 
-            //        e.ShiftStart <= filters.ShiftEnd 
-            //        && e.ShiftEnd >= filters.ShiftEnd);
-            //}
 
             if (filters.Status != null && filters.Status != StatusType.Nothing)
             {

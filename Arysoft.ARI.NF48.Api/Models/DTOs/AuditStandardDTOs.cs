@@ -17,7 +17,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public StatusType StandardStatus { get; set; }
 
-        public StatusType OrganizationStandardStatus { get; set; }
+        public StatusType? OrganizationStandardStatus { get; set; }
 
         public StatusType Status { get; set; }
     } // AuditStandardSummaryDto
@@ -123,13 +123,13 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public AuditCycleItemListDto AuditCycle { get; set; }
 
-        public AuditItemListDto Audit { get; set; }
+        public AuditSummaryDto Audit { get; set; }
 
-        public StandardItemListDto Standard { get; set; }
+        public StandardSummaryDto Standard { get; set; }
 
-        public IEnumerable<AuditAuditorItemListDto> Auditors { get; set; }
+        public IEnumerable<AuditAuditorSummaryDto> Auditors { get; set; }
 
-        public IEnumerable<AuditDocumentItemListDto> Documents { get; set; }
+        public IEnumerable<AuditDocumentSummaryDto> Documents { get; set; }
     } // AuditStandardDetailDto
 
     [Obsolete("Sustituir por AuditStandardDetailDto", false)]

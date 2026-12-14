@@ -6,7 +6,9 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
     public class DocumentRuleSummaryDto
     {
-        public DocumentRuleOwnerType DocumentOwnerType { get; set; }
+        public Guid ID { get; set; }
+
+        public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
 
         public string Description { get; set; }
 
@@ -27,7 +29,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
     {
         public Guid ID { get; set; }
 
-        public DocumentRuleOwnerType DocumentOwnerType { get; set; }
+        public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
 
         public string Description { get; set; }
 
@@ -52,11 +54,11 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
     public class DocumentRuleCreateDto
     {
-        [Required]
-        [EnumDataType(typeof(DocumentRuleOwnerType))]
-        public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
+        //[Required(ErrorMessage = "The owner type is required")]
+        //[EnumDataType(typeof(DocumentRuleOwnerType))]
+        //public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "The user who updates is required.")]
         [StringLength(50)]
         public string UpdatedUser { get; set; }
     } // DocumentRuleCreateDto
@@ -68,6 +70,10 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         [StringLength(500)]
         public string Description { get; set; }
+
+        [Required(ErrorMessage = "The owner type is required")]
+        [EnumDataType(typeof(DocumentRuleOwnerType))]
+        public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
 
         [Required]
         [EnumDataType(typeof(AuditCycleDocumentType))]

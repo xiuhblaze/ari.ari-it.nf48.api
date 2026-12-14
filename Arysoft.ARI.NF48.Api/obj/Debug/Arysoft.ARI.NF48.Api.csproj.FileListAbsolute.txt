@@ -282,3 +282,5 @@ D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\obj\Debug\Arysoft.ARI.
 D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\obj\Debug\Arysoft..E791C817.Up2Date
 D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\obj\Debug\Arysoft.ARI.NF48.Api.dll
 D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\obj\Debug\Arysoft.ARI.NF48.Api.pdb
+D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\bin\Microsoft.Bcl.HashCode.dll
+D:\Dev\repos\ari\ari.ari-it.nf48.api\Arysoft.ARI.NF48.Api\bin\Microsoft.Bcl.HashCode.xml

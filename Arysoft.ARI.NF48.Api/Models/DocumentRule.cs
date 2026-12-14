@@ -6,7 +6,7 @@ namespace Arysoft.ARI.NF48.Api.Models
     {
         public string Description { get; set; }
 
-        public DocumentRuleOwnerType DocumentOwnerType { get; set; }
+        public DocumentRuleOwnerType? DocumentOwnerType { get; set; }
 
         public AuditCycleDocumentType? AuditCycleDocumentType { get; set; }
 

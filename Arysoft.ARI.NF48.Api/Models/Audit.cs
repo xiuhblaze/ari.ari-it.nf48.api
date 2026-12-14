@@ -8,8 +8,6 @@ namespace Arysoft.ARI.NF48.Api.Models
     {
         public Guid? OrganizationID { get; set; }
 
-        // public Guid AuditCycleID { get; set; }  // #CHANGE_CYCLES: Por eliminar
-
         public string Description { get; set; }
 
         public DateTime? StartDate { get; set; }
@@ -36,15 +34,15 @@ namespace Arysoft.ARI.NF48.Api.Models
 
         public virtual Organization Organization { get; set; }
 
-        // public virtual AuditCycle AuditCycle { get; set; } // #CHANGE_CYCLES: Por eliminar
-
         public virtual ICollection<AuditDocument> AuditDocuments { get; set; }
 
         public virtual ICollection<AuditAuditor> AuditAuditors { get; set; }
 
-        public virtual ICollection<Site> Sites { get; set; }
-
         public virtual ICollection<AuditStandard> AuditStandards { get; set; }
+
+        public virtual ICollection<AuditStatusHistory> AuditStatusHistories { get; set; }
+
+        public virtual ICollection<Site> Sites { get; set; }
 
         public virtual ICollection<Note> Notes { get; set; }
     } // Audit

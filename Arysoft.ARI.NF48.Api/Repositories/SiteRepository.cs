@@ -31,7 +31,7 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             foreach (var item in items)
             {   
-                item.Type = SiteType.Secondary;                
+                item.Type = SiteType.Secondary;
                 Update(item);
             }
         } // SetToNotSiteMainAsync

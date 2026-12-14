@@ -9,8 +9,11 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new DocumentRuleSummaryDto
             { 
+                ID = item.ID,
                 Description = item.Description,
-                DocumentType = item.DocumentType,
+                DocumentOwnerType = item.DocumentOwnerType,
+                AuditCycleDocumentType = item.AuditCycleDocumentType,
+                AuditDocumentType = item.AuditDocumentType,
                 WarningDays = item.WarningDays,
                 CriticalDays = item.CriticalDays,
                 IsRequired = item.IsRequired,
@@ -24,7 +27,9 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             {
                 ID = item.ID,
                 Description = item.Description,
-                DocumentType = item.DocumentType,
+                DocumentOwnerType = item.DocumentOwnerType,
+                AuditCycleDocumentType = item.AuditCycleDocumentType,
+                AuditDocumentType = item.AuditDocumentType,
                 WarningDays = item.WarningDays,
                 CriticalDays = item.CriticalDays,
                 IsRequired = item.IsRequired,
@@ -39,6 +44,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new DocumentRule
             {
+                //DocumentOwnerType = itemDto.DocumentOwnerType.Value,
                 UpdatedUser = itemDto.UpdatedUser
             };
         } // ToDocumentRule
@@ -49,7 +55,9 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             {
                 ID = itemDto.ID.Value,
                 Description = itemDto.Description,
-                DocumentType = itemDto.DocumentType.Value,
+                DocumentOwnerType = itemDto.DocumentOwnerType.Value,
+                AuditCycleDocumentType = itemDto.AuditCycleDocumentType,
+                AuditDocumentType = itemDto.AuditDocumentType,
                 WarningDays = itemDto.WarningDays.Value,
                 CriticalDays = itemDto.CriticalDays.Value,
                 IsRequired = itemDto.IsRequired.Value,

@@ -58,12 +58,6 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
             //   para borrar en cascada los registros de las tablas intermedias
 
             modelBuilder.Entity<Audit>()
-                .HasMany(a => a.Notes)
-                .WithOptional()
-                .HasForeignKey(n => n.OwnerID)
-                .WillCascadeOnDelete(false);
-
-            modelBuilder.Entity<Audit>()
                 .HasMany(a => a.AuditAuditors)
                 .WithRequired(aa => aa.Audit)
                 .HasForeignKey(a => a.AuditID)
@@ -79,6 +73,18 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
                 .HasMany(a => a.AuditDocuments)
                 .WithRequired(ad => ad.Audit)
                 .HasForeignKey(a => a.AuditID)
+                .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<Audit>()
+                .HasMany(a => a.AuditStatusHistories)
+                .WithOptional()
+                .HasForeignKey(n => n.AuditID)
+                .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<Audit>()
+                .HasMany(a => a.Notes)
+                .WithOptional()
+                .HasForeignKey(n => n.OwnerID)
                 .WillCascadeOnDelete(false);
         }
     }

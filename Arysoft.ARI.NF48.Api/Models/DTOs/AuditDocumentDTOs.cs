@@ -5,13 +5,53 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
-    public class AuditDocumentItemListDto
+    public class AuditDocumentSummaryDto
+    {
+        public Guid ID { get; set; }
+
+        public string Filename { get; set; }
+
+        public string Comments { get; set; }
+
+        public AuditDocumentType? DocumentType { get; set; }
+
+        public string UploadedBy { get; set; }
+
+        public StatusType Status { get; set; }
+    } // AuditDocumentSummaryDto
+
+    public class AuditDocumentListDto
     {
         public Guid ID { get; set; }
 
         public Guid AuditID { get; set; }
 
-        // public Guid? StandardID { get; set; }
+        public string Filename { get; set; }
+
+        public string Comments { get; set; }
+
+        public AuditDocumentType? DocumentType { get; set; }
+
+        // public string OtherDescription { get; set; }
+
+        public string UploadedBy { get; set; }
+
+        // public bool? IsWitnessIncluded { get; set; }
+
+        public StatusType Status { get; set; }
+
+        // RELATIONS
+
+        public IEnumerable<string> StandardsNames { get; set; }
+
+    } // AuditDocumentListDto
+
+    [Obsolete("Sustituir por AuditDocumentListDto", false)]
+    public class AuditDocumentItemListDto
+    {
+        public Guid ID { get; set; }
+
+        public Guid AuditID { get; set; }
 
         public string Filename { get; set; }
 
@@ -31,19 +71,49 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public string AuditDescription { get; set; }
 
-        // public string StandardName { get; set; }
-
         public IEnumerable<string> StandardsNames { get; set; }
 
     } // AuditDocumentItemListDto
 
-    public class AuditDocumentItemDetailDto
+    public class AuditDocumentDetailDto
     {
         public Guid ID { get; set; }
 
         public Guid AuditID { get; set; }
 
-        // public Guid? StandardID { get; set; }
+        public string Filename { get; set; }
+
+        public string Comments { get; set; }
+
+        public AuditDocumentType? DocumentType { get; set; }
+
+        public string OtherDescription { get; set; }
+
+        public string UploadedBy { get; set; }
+
+        public bool? IsWitnessIncluded { get; set; }
+
+        public StatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
+
+        public DateTime Updated { get; set; }
+
+        public string UpdatedUser { get; set; }
+
+        // RELATIONS
+
+        public AuditSummaryDto Audit { get; set; }
+
+        public IEnumerable<AuditStandardSummaryDto> AuditStandards { get; set; }
+    } // AuditDocumentDetailDto
+
+    [Obsolete("Sustituir por AuditDocumentDetailDto", false)]
+    public class AuditDocumentItemDetailDto
+    {
+        public Guid ID { get; set; }
+
+        public Guid AuditID { get; set; }
 
         public string Filename { get; set; }
 
@@ -68,8 +138,6 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         // RELATIONS
 
         public AuditItemListDto Audit { get; set; }
-
-        // public StandardItemListDto Standard { get; set; }
 
         public IEnumerable<AuditStandardItemListDto> AuditStandards { get; set; }
     } // AuditDocumentItemDetailDto

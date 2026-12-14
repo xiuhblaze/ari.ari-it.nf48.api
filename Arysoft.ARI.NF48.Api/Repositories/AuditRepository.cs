@@ -34,6 +34,8 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                     .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
                 audit.AuditDocuments = await _context.Set<AuditDocument>()
                     .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
+                audit.AuditStatusHistories = await _context.Set<AuditStatusHistory>()
+                    .AsNoTracking().Where(x => x.AuditID == id).ToListAsync();
                 audit.Notes = await _context.Set<Note>()
                     .AsNoTracking().Where(x => x.OwnerID == id).ToListAsync();
                 audit.Sites = await _context.Set<Audit>()
@@ -49,6 +51,7 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                 await entry.Collection(a => a.AuditAuditors).LoadAsync();
                 await entry.Collection(a => a.AuditStandards).LoadAsync();
                 await entry.Collection(a => a.AuditDocuments).LoadAsync();
+                await entry.Collection(a => a.AuditStatusHistories).LoadAsync();
                 await entry.Collection(a => a.Notes).LoadAsync();
                 await entry.Collection(a => a.Sites).LoadAsync();
             }
@@ -373,7 +376,7 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                 .ToList();
         } // GetPendingStatusChange
 
-        // DELETES
+        // DELETE
 
         /// <summary>
         /// Elimina de forma directa con sentencias SQL porque con
@@ -408,6 +411,12 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             {   
                 _context.Database.ExecuteSqlCommand(
                     "DELETE FROM AuditStandards WHERE AuditID = {0}", item.ID);
+            }
+
+            if (item.AuditStatusHistories != null && item.AuditStatusHistories.Count > 0)
+            {
+                _context.Database.ExecuteSqlCommand(
+                    "DELETE FROM AuditStatusHistories WHERE AuditID = {0}", item.ID);
             }
 
             if (item.Notes != null && item.Notes.Count > 0)
@@ -480,5 +489,12 @@ namespace Arysoft.ARI.NF48.Api.Repositories
 
             foundItem.Sites.Remove(itemSite);
         } // DelSiteAsync
+
+        // AUDIT STATUS HISTORIES
+
+        public void AddStatusHistory(AuditStatusHistory statusHistory)
+        {
+            _context.Set<AuditStatusHistory>().Add(statusHistory);
+        } // AddStatusHistory
     }
 }

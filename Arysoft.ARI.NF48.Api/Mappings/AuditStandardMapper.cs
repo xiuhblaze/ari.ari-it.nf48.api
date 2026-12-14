@@ -7,11 +7,30 @@ namespace Arysoft.ARI.NF48.Api.Mappings
     public static class AuditStandardMapper
     {
         public static AuditStandardSummaryDto ToSummaryDto(
-            this AuditStandard item,
-            StatusType organizationStandardStatus)
+            this AuditStandard item)
         {
             return new AuditStandardSummaryDto
             { 
+                ID = item.ID,
+                StandardName = item.Standard != null
+                    ? item.Standard.Name
+                    : string.Empty,
+                AuditCycleName = item.AuditCycle != null
+                    ? item.AuditCycle.Name
+                    : string.Empty,
+                Step = item.Step,
+                StandardStatus = item.Standard != null
+                    ? item.Standard.Status
+                    : StatusType.Nothing,
+                Status = item.Status
+            };
+        } // ToSummaryDto
+
+        public static AuditStandardSummaryDto ToSummaryDto(
+            this AuditStandard item, StatusType organizationStandardStatus)
+        {
+            return new AuditStandardSummaryDto
+            {
                 ID = item.ID,
                 StandardName = item.Standard != null
                     ? item.Standard.Name

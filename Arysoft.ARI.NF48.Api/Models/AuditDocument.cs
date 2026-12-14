@@ -8,8 +8,6 @@ namespace Arysoft.ARI.NF48.Api.Models
     {
         public Guid AuditID { get; set; } 
 
-        //public Guid? StandardID { get; set; }
-
         public string Filename { get; set; }
 
         public string Comments { get; set; }
@@ -25,8 +23,6 @@ namespace Arysoft.ARI.NF48.Api.Models
         // RELATIONS
 
         public virtual Audit Audit { get; set; }
-
-        // public virtual Standard Standard { get; set; }
 
         public virtual ICollection<AuditStandard> AuditStandards { get; set; } 
     }

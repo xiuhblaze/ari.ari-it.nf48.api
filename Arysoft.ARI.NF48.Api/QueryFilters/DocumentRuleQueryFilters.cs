@@ -5,10 +5,13 @@ namespace Arysoft.ARI.NF48.Api.QueryFilters
 {
     public class DocumentRuleQueryFilters : BaseQueryFilters
     {
-        [EnumDataType(typeof(StatusType))]
+        public string Text { get; set; }
+
+        [EnumDataType(typeof(StatusType), ErrorMessage = "The value for {0} is not valid")]
         public StatusType? Status { get; set; }
 
-        [EnumDataType(typeof(DocumentRuleOrderType))]
+        [Display(Name = "Document rule order")]
+        [EnumDataType(typeof(DocumentRuleOrderType), ErrorMessage = "The value for {0} is not valid")]
         public DocumentRuleOrderType? Order { get; set; }
     } // DocumentRuleQueryFilters
 }

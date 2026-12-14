@@ -235,6 +235,27 @@
         <member name="M:Microsoft.Extensions.Logging.Abstractions.NullLogger`1.IsEnabled(Microsoft.Extensions.Logging.LogLevel)">
             <inheritdoc />
         </member>
+        <member name="T:Microsoft.Extensions.Logging.Abstractions.Internal.NullScope">
+            <summary>
+            An empty scope without any logic.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Extensions.Logging.Abstractions.Internal.NullScope.Instance">
+            <summary>
+            Returns the shared instance of <see cref="T:Microsoft.Extensions.Logging.Abstractions.Internal.NullScope"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Abstractions.Internal.NullScope.Dispose">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Extensions.Logging.Abstractions.Internal.TypeNameHelper">
+            <summary>
+            Helper to process type names.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Abstractions.Internal.TypeNameHelper.GetTypeDisplayName(System.Type)">
+            <summary>Pretty prints a type name.</summary>
+        </member>
         <member name="T:Microsoft.Extensions.Logging.EventId">
             <summary>
             Identifies a logging event. The primary identifier is the "Id" property, with the "Name" property providing a short description of this type of event.
@@ -301,6 +322,60 @@
             This also enables using {NamedFormatItem} in the format string.
             </summary>
         </member>
+        <member name="T:Microsoft.Extensions.Logging.Internal.FormattedLogValues">
+            <summary>
+            LogValues to enable formatting options supported by <see cref="M:System.String.Format(System.IFormatProvider,System.String,System.Object)"/>.
+            This also enables using {NamedFormatItem} in the format string.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.FormattedLogValues.#ctor(System.String,System.Object[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Extensions.Logging.Internal.FormattedLogValues"/> class.
+            </summary>
+            <param name="format">The format string.</param>
+            <param name="values">The values.</param>
+        </member>
+        <member name="P:Microsoft.Extensions.Logging.Internal.FormattedLogValues.Item(System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="P:Microsoft.Extensions.Logging.Internal.FormattedLogValues.Count">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.FormattedLogValues.GetEnumerator">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.FormattedLogValues.System#Collections#IEnumerable#GetEnumerator">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.FormattedLogValues.ToString">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Extensions.Logging.Internal.LogValuesFormatter">
+            <summary>
+            Formatter to convert the named format items like {NamedformatItem} to <see cref="M:System.String.Format(System.IFormatProvider,System.String,System.Object)"/> format.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Extensions.Logging.Internal.LogValuesFormatter"/> class.
+            </summary>
+            <param name="format">The named format string.</param>
+        </member>
+        <member name="P:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.OriginalFormat">
+            <summary>Gets the original format string.</summary>
+        </member>
+        <member name="P:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.ValueNames">
+            <summary>Gets the list of named format parameter names.</summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.Format(System.Object[])">
+            <summary>Formats the given values using the format string.</summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.GetValue(System.Object[],System.Int32)">
+            <summary>Gets the key/value pair for the format item at the specified index.</summary>
+        </member>
+        <member name="M:Microsoft.Extensions.Logging.Internal.LogValuesFormatter.GetValues(System.Object[])">
+            <summary>Gets an enumerable of key/value pairs for all format items.</summary>
+        </member>
         <member name="T:Microsoft.Extensions.Logging.IExternalScopeProvider">
             <summary>
             Represents a storage of common scope data.
@@ -326,17 +401,17 @@
             <summary>
             Represents a type used to perform logging.
             </summary>
-            <remarks>Aggregates most logging patterns to a single method.</remarks>
+            <remarks>This interface aggregates most logging patterns to a single method.</remarks>
         </member>
         <member name="M:Microsoft.Extensions.Logging.ILogger.Log``1(Microsoft.Extensions.Logging.LogLevel,Microsoft.Extensions.Logging.EventId,``0,System.Exception,System.Func{``0,System.Exception,System.String})">
             <summary>
             Writes a log entry.
             </summary>
-            <param name="logLevel">Entry will be written on this level.</param>
-            <param name="eventId">Id of the event.</param>
-            <param name="state">The entry to be written. Can be also an object.</param>
+            <param name="logLevel">The level at which to write the event.</param>
+            <param name="eventId">The ID of the event.</param>
+            <param name="state">The entry to be written. Can also be an object.</param>
             <param name="exception">The exception related to this entry.</param>
-            <param name="formatter">Function to create a <see cref="T:System.String"/> message of the <paramref name="state"/> and <paramref name="exception"/>.</param>
+            <param name="formatter">The function to create a <see cref="T:System.String"/> message of the <paramref name="state"/> and <paramref name="exception"/>.</param>
             <typeparam name="TState">The type of the object to be written.</typeparam>
         </member>
         <member name="M:Microsoft.Extensions.Logging.ILogger.IsEnabled(Microsoft.Extensions.Logging.LogLevel)">
@@ -1114,10 +1189,11 @@
             <para>The method this attribute is applied to:</para>
             <para>   - Must be a partial method.</para>
             <para>   - Must return <c>void</c>.</para>
-            <para>   - Must not be generic.</para>
-            <para>   - Must have an <see cref="T:Microsoft.Extensions.Logging.ILogger"/> as one of its parameters.</para>
-            <para>   - Must have a <see cref="T:Microsoft.Extensions.Logging.LogLevel"/> as one of its parameters.</para>
-            <para>   - None of the parameters can be generic.</para>
+            <para>   - Must have a <see cref="T:Microsoft.Extensions.Logging.LogLevel"/> as one of its parameters, if the attribute does not specify it.</para>
+            <para>   - Must have access to an <see cref="T:Microsoft.Extensions.Logging.ILogger"/>: as a parameter (which is required when the method is <c>static</c>), or, for an instance method, through an <see cref="T:Microsoft.Extensions.Logging.ILogger"/> field or primary constructor parameter on the containing type.</para>
+            <para>   - Must not have a name that starts with an underscore, or any parameter whose name starts with an underscore.</para>
+            <para>   - Can be generic, but its type parameters cannot use the <c>allows ref struct</c> constraint.</para>
+            <para>   - Must not have parameters that use the <c>params</c>, <c>scoped</c>, or <c>out</c> modifiers, or that are <c>ref struct</c> types.</para>
             </remarks>
             <example>
             <format type="text/markdown"><![CDATA[
@@ -1325,6 +1401,11 @@
             <param name="nestedTypeDelimiter">Character to use as a delimiter in nested type names</param>
             <returns>The pretty printed type name.</returns>
         </member>
+        <member name="M:System.Text.ValueStringBuilder.NullTerminate">
+            <summary>
+            Ensures that the builder is terminated with a NUL character.
+            </summary>
+        </member>
         <member name="M:System.Text.ValueStringBuilder.GetPinnableReference">
             <summary>
             Get a pinnable reference to the builder.
@@ -1333,20 +1414,8 @@
             the explicit method call, and write eg "fixed (char* c = builder)"
             </summary>
         </member>
-        <member name="M:System.Text.ValueStringBuilder.GetPinnableReference(System.Boolean)">
-            <summary>
-            Get a pinnable reference to the builder.
-            </summary>
-            <param name="terminate">Ensures that the builder has a null char after <see cref="P:System.Text.ValueStringBuilder.Length"/></param>
-        </member>
         <member name="P:System.Text.ValueStringBuilder.RawChars">
             <summary>Returns the underlying storage of the builder.</summary>
-        </member>
-        <member name="M:System.Text.ValueStringBuilder.AsSpan(System.Boolean)">
-            <summary>
-            Returns a span around the contents of the builder.
-            </summary>
-            <param name="terminate">Ensures that the builder has a null char after <see cref="P:System.Text.ValueStringBuilder.Length"/></param>
         </member>
         <member name="M:System.Text.ValueStringBuilder.Grow(System.Int32)">
             <summary>
@@ -1360,77 +1429,6 @@
         </member>
         <member name="P:System.SR.UnexpectedNumberOfNamedParameters">
             <summary>The format string '{0}' does not have the expected number of named parameters. Expected {1} parameter(s) but found {2} parameter(s).</summary>
-        </member>
-        <member name="T:System.Runtime.InteropServices.LibraryImportAttribute">
-            <summary>
-            Attribute used to indicate a source generator should create a function for marshalling
-            arguments instead of relying on the runtime to generate an equivalent marshalling function at run-time.
-            </summary>
-            <remarks>
-            This attribute is meaningless if the source generator associated with it is not enabled.
-            The current built-in source generator only supports C# and only supplies an implementation when
-            applied to static, partial, non-generic methods.
-            </remarks>
-        </member>
-        <member name="M:System.Runtime.InteropServices.LibraryImportAttribute.#ctor(System.String)">
-            <summary>
-            Initializes a new instance of the <see cref="T:System.Runtime.InteropServices.LibraryImportAttribute"/>.
-            </summary>
-            <param name="libraryName">Name of the library containing the import.</param>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.LibraryName">
-            <summary>
-            Gets the name of the library containing the import.
-            </summary>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.EntryPoint">
-            <summary>
-            Gets or sets the name of the entry point to be called.
-            </summary>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshalling">
-            <summary>
-            Gets or sets how to marshal string arguments to the method.
-            </summary>
-            <remarks>
-            If this field is set to a value other than <see cref="F:System.Runtime.InteropServices.StringMarshalling.Custom" />,
-            <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType" /> must not be specified.
-            </remarks>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType">
-            <summary>
-            Gets or sets the <see cref="T:System.Type"/> used to control how string arguments to the method are marshalled.
-            </summary>
-            <remarks>
-            If this field is specified, <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshalling" /> must not be specified
-            or must be set to <see cref="F:System.Runtime.InteropServices.StringMarshalling.Custom" />.
-            </remarks>
-        </member>
-        <member name="P:System.Runtime.InteropServices.LibraryImportAttribute.SetLastError">
-            <summary>
-            Gets or sets whether the callee sets an error (SetLastError on Windows or errno
-            on other platforms) before returning from the attributed method.
-            </summary>
-        </member>
-        <member name="T:System.Runtime.InteropServices.StringMarshalling">
-            <summary>
-            Specifies how strings should be marshalled for generated p/invokes
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Custom">
-            <summary>
-            Indicates the user is supplying a specific marshaller in <see cref="P:System.Runtime.InteropServices.LibraryImportAttribute.StringMarshallingCustomType"/>.
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Utf8">
-            <summary>
-            Use the platform-provided UTF-8 marshaller.
-            </summary>
-        </member>
-        <member name="F:System.Runtime.InteropServices.StringMarshalling.Utf16">
-            <summary>
-            Use the platform-provided UTF-16 marshaller.
-            </summary>
         </member>
         <member name="T:System.Diagnostics.CodeAnalysis.AllowNullAttribute">
             <summary>Specifies that null is allowed as an input even if the corresponding type disallows it.</summary>

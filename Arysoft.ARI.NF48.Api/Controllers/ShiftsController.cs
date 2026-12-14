@@ -8,6 +8,7 @@ using Arysoft.ARI.NF48.Api.Services;
 using Arysoft.ARI.NF48.Api.Tools;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Description;
@@ -27,13 +28,13 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
         // GET: api/Shift
         [HttpGet]
-        [ResponseType(typeof(ApiResponse<IEnumerable<ShiftItemListDto>>))]
+        [ResponseType(typeof(ApiResponse<IEnumerable<ShiftListDto>>))]
         public IHttpActionResult GetShifts([FromUri] ShiftQueryFilters filters)
         {
-
             var items = _shiftService.Gets(filters);
-            var itemsDto = ShiftMapping.ShiftsToListDto(items);
-            var response = new ApiResponse<IEnumerable<ShiftItemListDto>>(itemsDto)
+            var itemsDto = items
+                .Select(s => s.ToListDto()).ToList();
+            var response = new ApiResponse<IEnumerable<ShiftListDto>>(itemsDto)
             {
                 Meta = new Metadata
                 {
@@ -50,62 +51,64 @@ namespace Arysoft.ARI.NF48.Api.Controllers
         } // GetShifts
 
         // GET: api/Shift/5
-        [ResponseType(typeof(ApiResponse<ShiftItemDetailDto>))]
+        [ResponseType(typeof(ApiResponse<ShiftDetailDto>))]
         public async Task<IHttpActionResult> GetShift(Guid id)
         {
             var item = await _shiftService.GetAsync(id)
                 ?? throw new BusinessException("Item not found");
 
-            var itemDto = ShiftMapping.ShiftToItemDetailDto(item);
-            var response = new ApiResponse<ShiftItemDetailDto>(itemDto);
+            //var itemDto = ShiftMapping.ShiftToItemDetailDto(item);
+            var itemDto = item.ToDetailDto();
+            var response = new ApiResponse<ShiftDetailDto>(itemDto);
 
             return Ok(response);
         } // GetShift
 
         // POST: api/Shift
-        [ResponseType(typeof(ApiResponse<ShiftItemDetailDto>))]
-        public async Task<IHttpActionResult> PostShift([FromBody] ShiftPostDto shiftDto)
+        [ResponseType(typeof(ApiResponse<ShiftDetailDto>))]
+        public async Task<IHttpActionResult> PostShift([FromBody] ShiftCreateDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            var itemToAdd = ShiftMapping.ItemCreateDtoToShift(shiftDto);
+            var itemToAdd = itemDto.ToShift();
             var item = await _shiftService.CreateAsync(itemToAdd);
-            var itemDto = ShiftMapping.ShiftToItemDetailDto(item);
-            var response = new ApiResponse<ShiftItemDetailDto>(itemDto);
+            var createdItemDto = item.ToDetailDto(); 
+            var response = new ApiResponse<ShiftDetailDto>(createdItemDto);
 
             return Ok(response);
         } // PostShift
 
         // PUT: api/Shift/5
-        [ResponseType(typeof(ApiResponse<ShiftItemDetailDto>))]
-        public async Task<IHttpActionResult> PutShift(Guid id, [FromBody] ShiftPutDto itemEditDto)
+        [HttpPut]
+        [ResponseType(typeof(ApiResponse<ShiftDetailDto>))]
+        public async Task<IHttpActionResult> PutShift(Guid id, [FromBody] ShiftUpdateDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemEditDto.ID)
+            if (id != itemDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var item = ShiftMapping.ItemEditDtoToShift(itemEditDto);
+            var item = itemDto.ToShift();
             item = await _shiftService.UpdateAsync(item);
-            var itemDto = ShiftMapping.ShiftToItemDetailDto(item);
-            var response = new ApiResponse<ShiftItemDetailDto>(itemDto);
+            var updatedItemDto = item.ToDetailDto();
+            var response = new ApiResponse<ShiftDetailDto>(updatedItemDto);
 
             return Ok(response);
         } // PutShift
 
         // DELETE: api/Shift/5
         [ResponseType(typeof(ApiResponse<bool>))]
-        public async Task<IHttpActionResult> DeleteShift(Guid id, [FromBody] ShiftDeleteDto itemDeleteDto)
+        public async Task<IHttpActionResult> DeleteShift(Guid id, [FromBody] ShiftDeleteDto itemDto)
         {
             if (!ModelState.IsValid) 
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemDeleteDto.ID) 
+            if (id != itemDto.ID) 
                 throw new BusinessException("ID mismatch");
 
-            var item = ShiftMapping.ItemDeleteDtoToShift(itemDeleteDto);
+            var item = itemDto.ToShift();
             await _shiftService.DeleteAsync(item);
             var response = new ApiResponse<bool>(true);
 

@@ -30,34 +30,67 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Filters
 
+            if (!string.IsNullOrEmpty(filters.Text))
+            { 
+                var text = filters.Text.ToLower().Trim();
+                items = items.Where(i => 
+                    i.Description != null && i.Description.ToLower().Contains(text)
+                );
+            }
+
             if (filters.Status.HasValue && filters.Status != StatusType.Nothing)
             {
-                items = items.Where(i => i.Status == filters.Status);
+                items = items.Where(e => e.Status == filters.Status);
+            }
+            else
+            {
+                if (filters.IncludeDeleted == null) filters.IncludeDeleted = false;
+                items = (bool)filters.IncludeDeleted
+                    ? items.Where(e => e.Status != StatusType.Nothing)
+                    : items.Where(e => e.Status != StatusType.Nothing && e.Status != StatusType.Deleted);
             }
 
             // Order
 
             switch (filters.Order)
             {
-                case DocumentRuleOrderType.AuditCycleDocumentType:
-                    items = items
-                        .OrderBy(i => i.AuditCycleDocumentType);
+                case DocumentRuleOrderType.DocumentOwner:
+                    items = items.OrderBy(i => i.DocumentOwnerType)
+                        .ThenBy(i => i.AuditCycleDocumentType)
+                        .ThenBy(i => i.AuditDocumentType);
                     break;
-                case DocumentRuleOrderType.AuditDocumentType:
+                case DocumentRuleOrderType.AuditCycleDocument:
                     items = items
-                        .OrderBy(i => i.AuditDocumentType);
+                        .OrderBy(i => i.AuditCycleDocumentType)
+                        .ThenBy(i => i.AuditDocumentType);
+                    break;
+                case DocumentRuleOrderType.AuditDocument:
+                    items = items
+                        .OrderBy(i => i.AuditDocumentType)
+                        .ThenBy(i => i.AuditCycleDocumentType);
                     break;
                 case DocumentRuleOrderType.Status:
-                    items = items.OrderBy(i => i.Status);
+                    items = items.OrderBy(i => i.Status)
+                        .ThenBy(i => i.AuditCycleDocumentType)
+                        .ThenBy(i => i.AuditDocumentType);
                     break;
-                case DocumentRuleOrderType.AuditCycleDocumentTypeDesc:
-                    items = items.OrderByDescending(i => i.AuditCycleDocumentType);
+                case DocumentRuleOrderType.DocumentOwnerDesc:
+                    items = items.OrderByDescending(i => i.DocumentOwnerType)
+                        .ThenByDescending(i => i.AuditCycleDocumentType)
+                        .ThenByDescending(i => i.AuditDocumentType);
                     break;
-                case DocumentRuleOrderType.AuditDocumentTypeDesc:
-                    items = items.OrderByDescending(i => i.AuditDocumentType);
+                case DocumentRuleOrderType.AuditCycleDocumentDesc:
+                    items = items.OrderByDescending(i => i.AuditCycleDocumentType)
+                        .ThenByDescending(i => i.AuditDocumentType);
+                    break;
+                case DocumentRuleOrderType.AuditDocumentDesc:
+                    items = items.OrderByDescending(i => i.AuditDocumentType)
+                        .ThenByDescending(i => i.AuditCycleDocumentType);
                     break;
                 case DocumentRuleOrderType.StatusDesc:
-                    items = items.OrderByDescending(i => i.Status);
+                    items = items.OrderByDescending(i => i.Status)
+                        .ThenByDescending(i => i.AuditCycleDocumentType)
+                        .ThenByDescending(i => i.AuditDocumentType);
                     break;
                 default:
                     items = items.OrderBy(i => i.DocumentOwnerType)
@@ -83,12 +116,12 @@ namespace Arysoft.ARI.NF48.Api.Services
             // Validations
 
             if (item.DocumentOwnerType == DocumentRuleOwnerType.Nothing)
-                throw new BusinessException("The document owner is not valid");
+                throw new BusinessException("The owner type is not valid");
 
             // Assigning values
 
             item.ID = Guid.NewGuid();
-            item.DocumentOwnerType = item.DocumentOwnerType;
+            //item.DocumentOwnerType = item.DocumentOwnerType;
             item.Status = StatusType.Nothing;
             item.Created = DateTime.UtcNow;
             item.Updated = DateTime.UtcNow;
@@ -115,9 +148,14 @@ namespace Arysoft.ARI.NF48.Api.Services
         public async Task<DocumentRule> UpdateAsync(DocumentRule item)
         {
             var foundItem = await _repository.GetAsync(item.ID)
-                ?? throw new BusinessException("Audit Document Rule to update not found");
+                ?? throw new BusinessException("Document Rule to update not found");
 
             // Validations
+
+            if (foundItem.Status == StatusType.Nothing) // Si es nuevo...
+            {
+                foundItem.DocumentOwnerType = item.DocumentOwnerType;
+            }
 
             // Validar que el tipo de documento sea valido
             switch (foundItem.DocumentOwnerType)
@@ -136,7 +174,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             
             // Validar que un tipo de documento no exista duplicado
             if (await _repository.ExistDocumentRuleAsync(
-                    item.DocumentOwnerType,
+                    foundItem.DocumentOwnerType.Value,
                     item.AuditCycleDocumentType,
                     item.AuditDocumentType, 
                     item.ID))

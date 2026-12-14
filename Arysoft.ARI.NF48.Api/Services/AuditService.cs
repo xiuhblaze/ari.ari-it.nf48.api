@@ -429,9 +429,23 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Assigning values
 
+            var now = DateTime.UtcNow;
+
             if (item.Status != foundItem.Status) // El status cambió, registrar fecha
             {
-                foundItem.StatusChangedDate = DateTime.UtcNow;
+                foundItem.StatusChangedDate = now;
+                _repository.AddStatusHistory(new AuditStatusHistory
+                { 
+                    ID = Guid.NewGuid(),
+                    AuditID = item.ID,
+                    OldStatus = foundItem.Status,
+                    NewStatus = item.Status,
+                    ChangedBy = item.UpdatedUser,
+                    Status = StatusType.Active,
+                    Created = now,
+                    Updated = now,
+                    UpdatedUser = item.UpdatedUser
+                });
             }
 
             // foundItem.Description = item.Description;
@@ -448,7 +462,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 : item.Status != AuditStatusType.Nothing
                     ? item.Status
                     : foundItem.Status;
-            foundItem.Updated = DateTime.UtcNow;
+            foundItem.Updated = now;
             foundItem.UpdatedUser = item.UpdatedUser;
 
             // Execute queries
