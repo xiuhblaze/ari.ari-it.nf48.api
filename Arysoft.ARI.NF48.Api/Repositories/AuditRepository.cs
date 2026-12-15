@@ -455,40 +455,55 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             }
         } // DeleteTmpByUserAsync
 
-        // SITES
+        #region SITES
 
-        public async Task AddSiteAsync(Guid id, Guid siteID)
+        public async Task<Site> GetSiteAsync(Guid siteID)
         {
-            var _siteRepository = _context.Set<Site>();
+            return await _context.Set<Site>()
+                .FirstOrDefaultAsync(s => s.ID == siteID);
+        } // GetSiteAsync
 
-            var foundItem = await _model.FindAsync(id)
-                ?? throw new BusinessException("The audit to add a site was not found");
-            var itemSite = await _siteRepository.FindAsync(siteID)
-                ?? throw new BusinessException("The site you are trying to relate to the audit was not found.");
-
-            if (foundItem.Sites.Contains(itemSite))
-                throw new BusinessException("The audit already has the site related.");
-
-            if (itemSite.Status != StatusType.Active)
-                throw new BusinessException("The site you are trying to relate to the audit is not active.");
-
-            foundItem.Sites.Add(itemSite);
-        } // AddSiteAsync
-
-        public async Task DelSiteAsync(Guid id, Guid siteID)
+        public async Task<Audit> GetWithSitesAsync(Guid id)
         {
-            var _siteRepository = _context.Set<Site>();
+            return await _model
+                .Include(a => a.Sites)
+                .FirstOrDefaultAsync(a => a.ID == id);
+        } // GetWithSitesAsync
 
-            var foundItem = await _model.FindAsync(id)
-                ?? throw new BusinessException("The audit to delete a site was not found");
-            var itemSite = await _siteRepository.FindAsync(siteID)
-                ?? throw new BusinessException("The site associated with the audit was not found when trying to delete it.");
+        //public async Task AddSiteAsync(Guid id, Guid siteID)
+        //{
+        //    var _siteRepository = _context.Set<Site>();
 
-            if (!foundItem.Sites.Contains(itemSite))
-                throw new BusinessException("The site is not related to the audit.");
+        //    var foundItem = await _model.FindAsync(id)
+        //        ?? throw new BusinessException("The audit to add a site was not found");
+        //    var itemSite = await _siteRepository.FindAsync(siteID)
+        //        ?? throw new BusinessException("The site you are trying to relate to the audit was not found.");
 
-            foundItem.Sites.Remove(itemSite);
-        } // DelSiteAsync
+        //    if (foundItem.Sites.Contains(itemSite))
+        //        throw new BusinessException("The audit already has the site related.");
+
+        //    if (itemSite.Status != StatusType.Active)
+        //        throw new BusinessException("The site you are trying to relate to the audit is not active.");
+
+        //    foundItem.Sites.Add(itemSite);
+        //} // AddSiteAsync
+
+        //public async Task DelSiteAsync(Guid id, Guid siteID)
+        //{
+        //    var _siteRepository = _context.Set<Site>();
+
+        //    var foundItem = await _model.FindAsync(id)
+        //        ?? throw new BusinessException("The audit to delete a site was not found");
+        //    var itemSite = await _siteRepository.FindAsync(siteID)
+        //        ?? throw new BusinessException("The site associated with the audit was not found when trying to delete it.");
+
+        //    if (!foundItem.Sites.Contains(itemSite))
+        //        throw new BusinessException("The site is not related to the audit.");
+
+        //    foundItem.Sites.Remove(itemSite);
+        //} // DelSiteAsync
+
+        #endregion // SITES
 
         // AUDIT STATUS HISTORIES
 

@@ -149,9 +149,8 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                         return x.ToSummary(standardNames ?? new List<string>());
                     }).ToList()
                     : null,
-                Documents = item.AuditDocuments != null
-                    ? item.AuditDocuments.Select(i => i.ToSummaryDto()).ToList() 
-                    : null,
+                Documents = item.AuditDocuments?
+                    .Select(i => i.ToSummaryDto()).ToList(),
                 Standards = item.AuditStandards != null
                     ? item.AuditStandards.Select(x => {
                         var organizationStandard = organizationStandards
@@ -160,6 +159,8 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                         return x.ToListDto(organizationStandard.Status);
                     }).ToList()
                     : null,
+                StatusHistories = item.AuditStatusHistories?
+                    .Select(i => i.ToSummaryDto()).ToList(),
                 Sites = item.Sites != null
                     ? SiteMapping.SiteToListDto(item.Sites.Where(s =>
                         s.Status != StatusType.Nothing

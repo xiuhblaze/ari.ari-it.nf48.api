@@ -8,6 +8,7 @@ using Arysoft.ARI.NF48.Api.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Threading.Tasks;
 
 namespace Arysoft.ARI.NF48.Api.Services
@@ -120,6 +121,8 @@ namespace Arysoft.ARI.NF48.Api.Services
             await _repository.LoadListRelationsAsync(pagedItems);
             return pagedItems;
         } // Gets
+
+        #region oldPagedList
 
         //public PagedList<Audit> Gets(AuditQueryFilters filters)
         //{
@@ -285,6 +288,8 @@ namespace Arysoft.ARI.NF48.Api.Services
         //    return pagedItems;
         //} // Gets
 
+        #endregion
+
         public async Task<Audit> GetAsync(Guid id)
         {
             // Validar si está en ejecución para ponerlo InProcess o Finished
@@ -364,8 +369,6 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             return await _organizationStandardRepository.GetByOrganizationIDAsync(ids);
         } // GetOrganizationStandardsForAuditsAsync
-
-        //public async Task<List<AuditStandard>>
 
         public async Task<Audit> AddAsync(Audit item)
         {
@@ -547,11 +550,25 @@ namespace Arysoft.ARI.NF48.Api.Services
             return _repository.GetNextAudit(ownerID, initialDate, owner);
         } // GetNextAuditAsync
 
-        // SITES
+        #region SITES
 
         public async Task AddSiteAsync(Guid id, Guid siteID)
         {
-            await _repository.AddSiteAsync(id, siteID);
+            var audit = await _repository.GetWithSitesAsync(id)
+                ?? throw new BusinessException(
+                    "The audit to add a site was not found", HttpStatusCode.NotFound);
+
+            if (audit.Sites.Any(s => s.ID == siteID))
+                throw new BusinessException("The audit already has the site related.");
+
+            var site = await _repository.GetSiteAsync(siteID)
+                ?? throw new BusinessException(
+                    "The site you are trying to relate to the audit was not found.", HttpStatusCode.NotFound);
+
+            if (site.Status != StatusType.Active)
+                throw new BusinessException("The site you are trying to relate to the audit is not active.");
+
+            audit.Sites.Add(site);
 
             try
             {
@@ -565,7 +582,19 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public async Task DelSiteAsync(Guid id, Guid siteID)
         {
-            await _repository.DelSiteAsync(id, siteID);
+            var audit = await _repository.GetWithSitesAsync(id)
+                ?? throw new BusinessException(
+                    "The audit to delete a site was not found", HttpStatusCode.NotFound);
+
+            var site = audit.Sites.FirstOrDefault(s => s.ID == siteID)
+                ?? throw new BusinessException(
+                    "The site is not related to the audit", HttpStatusCode.NotFound);
+
+            if (site.Type == SiteType.Main)
+                throw new BusinessException(
+                    "The main site cannot be removed");
+
+            audit.Sites.Remove(site);
 
             try
             {
@@ -577,6 +606,8 @@ namespace Arysoft.ARI.NF48.Api.Services
             }
         } // DelSiteAsync
 
+        #endregion // SITES
+
         #region PRIVATE
 
         private async Task ValidateAuditAsync(Audit newItem, Audit currentItem)
@@ -584,22 +615,23 @@ namespace Arysoft.ARI.NF48.Api.Services
             // ----------------------------------------------------------------
             // - Que la auditoria no se translapen con otra
             //   auditoria del mismo ciclo, del mismo paso y en el mismo sitio
-            // - Validar que los auditores no estén programados en otra
+            // - YA - Validar que los auditores no estén programados en otra
             //   auditoria en la misma fecha
             // - Si va a cambiar de Status,
             //   validar que tenga la información completa requerida por el Status nuevo como:
-            // - Standars activos
-            // - Auditores activos y con el Standard correcto 
+            //   - Standars activos
+            //   - Auditores activos y con el Standard correcto 
             // - Al cambiar al STATUS Confirmed, validar que tenga:
             //   - Auditores asignados y 'activos'
             //   - Standards asociados 'activos'
             //   - Sites asignados 'activos' y al menos el sitio principal (ver si hay excepcion
             //     cuando es Auditoria Especial)
 
-            // TODO: AQUI VOY
-
             if (newItem.StartDate > newItem.EndDate)
                 throw new BusinessException("The start date must be less than the end date");
+
+            // Si cambió el status
+            
 
 
             // NOTE: Esta validación queda en espera de mejora pues si se puede

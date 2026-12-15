@@ -107,7 +107,7 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public IReadOnlyList<AuditStandardListDto> Standards { get; set; }
 
-        public IReadOnlyList<AuditStatusHistory> StatusHistories { get; set; }
+        public IReadOnlyList<AuditStatusHistorySummaryDto> StatusHistories { get; set; }
 
         public IEnumerable<SiteItemListDto> Sites { get; set; }
 
