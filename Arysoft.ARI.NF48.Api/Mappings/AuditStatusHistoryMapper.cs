@@ -1,9 +1,5 @@
 ﻿using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Arysoft.ARI.NF48.Api.Mappings
 {
@@ -13,11 +9,13 @@ namespace Arysoft.ARI.NF48.Api.Mappings
         {
             return new AuditStatusHistorySummaryDto
             { 
+                ID = item.ID,
                 OldStatus = item.OldStatus,
                 NewStatus = item.NewStatus,
                 ChangedBy = item.ChangedBy,
                 Comments = item.Comments,
                 Status = item.Status,
+                Created = item.Created
             };
         } // ToSummaryDto
 

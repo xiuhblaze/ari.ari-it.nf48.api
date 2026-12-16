@@ -163,7 +163,7 @@ namespace Arysoft.ARI.NF48.Api.Controllers
                 throw new BusinessException("ID mismatch");
 
             var item = itemDto.ToAudit();
-            item = await _service.UpdateAsync(item);
+            item = await _service.UpdateAsync(item, itemDto.StatusComments);
             var organizationStandards = await _service
                 .GetOrganizationStandardsForAuditsAsync(new List<Audit> { item });
             var updatedItemDto = item.ToDetailDto(organizationStandards);

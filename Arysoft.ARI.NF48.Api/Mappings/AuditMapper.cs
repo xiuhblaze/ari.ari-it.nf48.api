@@ -159,7 +159,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                         return x.ToListDto(organizationStandard.Status);
                     }).ToList()
                     : null,
-                StatusHistories = item.AuditStatusHistories?
+                StatusHistory = item.AuditStatusHistories?
                     .Select(i => i.ToSummaryDto()).ToList(),
                 Sites = item.Sites != null
                     ? SiteMapping.SiteToListDto(item.Sites.Where(s =>

@@ -421,7 +421,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             return item;
         } // AddAsync
 
-        public async Task<Audit> UpdateAsync(Audit item)
+        public async Task<Audit> UpdateAsync(Audit item, string statusComments)
         {
             var foundItem = await _repository.GetAsync(item.ID)
                 ?? throw new BusinessException("The record to update was not found");
@@ -433,10 +433,19 @@ namespace Arysoft.ARI.NF48.Api.Services
             // Assigning values
 
             var now = DateTime.UtcNow;
+            var newStatus = item.Status != AuditStatusType.Nothing
+                ? item.Status
+                : foundItem.Status == AuditStatusType.Nothing
+                    ? AuditStatusType.Scheduled
+                    : foundItem.Status;
 
-            if (item.Status != foundItem.Status) // El status cambió, registrar fecha
+            if (newStatus != foundItem.Status) // El status cambió, registrar fecha
             {
                 foundItem.StatusChangedDate = now;
+
+                if (string.IsNullOrEmpty(statusComments))
+                    throw new BusinessException("The comments for status change is required");
+
                 _repository.AddStatusHistory(new AuditStatusHistory
                 { 
                     ID = Guid.NewGuid(),
@@ -444,6 +453,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                     OldStatus = foundItem.Status,
                     NewStatus = item.Status,
                     ChangedBy = item.UpdatedUser,
+                    Comments = statusComments,
                     Status = StatusType.Active,
                     Created = now,
                     Updated = now,
@@ -460,11 +470,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             foundItem.IncludeSaturday = item.IncludeSaturday;
             foundItem.IncludeSunday = item.IncludeSunday;
             foundItem.ExtraInfo = item.ExtraInfo;
-            foundItem.Status = foundItem.Status == AuditStatusType.Nothing && item.Status == AuditStatusType.Nothing
-                ? AuditStatusType.Scheduled
-                : item.Status != AuditStatusType.Nothing
-                    ? item.Status
-                    : foundItem.Status;
+            foundItem.Status = newStatus;
             foundItem.Updated = now;
             foundItem.UpdatedUser = item.UpdatedUser;
 
@@ -472,12 +478,13 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             try
             {
-                _repository.Update(foundItem);
+                //_repository.Update(foundItem);
                 await _repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {
-                throw new BusinessException($"AuditService.UpdateAsync: {ex.Message}");
+                throw new BusinessException($"AuditService.UpdateAsync: {ex.Message}",
+                    HttpStatusCode.InternalServerError, ex);
             }
 
             return foundItem;
@@ -503,7 +510,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 foundItem.Updated = DateTime.UtcNow;
                 foundItem.UpdatedUser = item.UpdatedUser;
 
-                _repository.Update(foundItem);
+                //_repository.Update(foundItem);
             }
 
             try

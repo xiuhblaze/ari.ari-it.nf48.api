@@ -6,6 +6,8 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 {
     public class AuditStatusHistorySummaryDto
     {
+        public Guid ID { get; set; }
+
         public AuditStatusType OldStatus { get; set; }
 
         public AuditStatusType NewStatus { get; set; }
@@ -15,6 +17,8 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public string Comments { get; set; }
 
         public StatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
     } // AuditStatusHistorySummaryDto
 
     public class AuditStatusHistoryDetailDto
