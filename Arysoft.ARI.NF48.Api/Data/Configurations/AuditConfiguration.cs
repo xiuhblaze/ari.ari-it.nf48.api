@@ -29,6 +29,7 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
 
             modelBuilder.Entity<Audit>()
                 .Property(m => m.Status)
+                .IsConcurrencyToken()       // Para evitar colisiones si dos llamadas a Update se hacen al mismo tiempo
                 .IsRequired();
 
             modelBuilder.Entity<Audit>()

@@ -376,6 +376,21 @@ namespace Arysoft.ARI.NF48.Api.Repositories
                 .ToList();
         } // GetPendingStatusChange
 
+        // UPDATE
+
+        /// <summary>
+        /// Adds audit status change histories and related notes to the context.
+        /// </summary>
+        /// <param name="histories">The audit status histories to add.</param>
+        /// <param name="notes">The notes associated with the status changes.</param>
+        public void AddStatusChangeLogs(
+            IEnumerable<AuditStatusHistory> histories,
+            IEnumerable<Note> notes)
+        {
+            _context.Set<AuditStatusHistory>().AddRange(histories);
+            _context.Set<Note>().AddRange(notes);
+        }
+
         // DELETE
 
         /// <summary>

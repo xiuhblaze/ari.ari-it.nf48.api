@@ -7,6 +7,7 @@ using Arysoft.ARI.NF48.Api.QueryFilters;
 using Arysoft.ARI.NF48.Api.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -292,46 +293,17 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public async Task<Audit> GetAsync(Guid id)
         {
-            // Validar si está en ejecución para ponerlo InProcess o Finished
-            var item = await _repository.GetAsync(id);
-            var hasChanges = false;
-            var endDate = item.EndDate.Value.Date.AddDays(1).AddSeconds(-1);
+            var item = await _repository.GetAsync(id)
+                ?? throw new BusinessException("Audit not found", HttpStatusCode.NotFound);
 
-            if (item.Status == AuditStatusType.Confirmed && 
-                item.StartDate <= DateTime.UtcNow && endDate >= DateTime.UtcNow)
-            {
-                item.Status = AuditStatusType.InProcess;
-                //_repository.Update(item);
-                hasChanges = true;
-            }
+            var now = DateTime.UtcNow;
 
-            // En confirmed también por si se registra una auditoria antigua
-            if ((item.Status == AuditStatusType.Confirmed || item.Status == AuditStatusType.InProcess) 
-                && endDate < DateTime.UtcNow)
-            {
-                item.Status = AuditStatusType.Finished;
-                //_repository.Update(item);
-                hasChanges = true;
-            }
-
-            if (hasChanges) 
-            {
-                var note = new Note
-                {
-                    OwnerID = item.ID,
-                    Text = $"Status changed to {item.Status.ToString().ToUpper()}",
-                    UpdatedUser = "system"
-                };
-                var noteService = new NoteService();
-                await noteService.AddAsync(note);
-
-                _repository.Update(item);
-                _repository.SaveChanges();
-            }
+            if (IsPendingStatusChange(item, now))
+                SyncStatus(new List<Audit> { item }, now);
 
             return item;
         } // GetAsync
-                 
+
         /// <summary>
         /// Metodo que devuelve un array de seis elementos int con el total de 
         /// auditorias en el mes correspondiente a la fecha recibida, cada una
@@ -757,38 +729,120 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         //} // CheckMinimalAuditCycleDocumentation
 
-        // Confirmed -> InProcess -> Finished según fechas, con nota por cada cambio
+        // Confirmed -> InProcess -> Finished según fechas (para el listado)
         private void SyncStatusByDate()
         {
             var now = DateTime.UtcNow;
             var pending = _repository.GetPendingStatusChange(now);
 
+            SyncStatus(pending, now);
+        } // SyncStatusByDate
+
+        // Misma regla que AuditRepository.GetPendingStatusChange, para un solo Audit en memoria
+        private static bool IsPendingStatusChange(Audit item, DateTime now)
+        {
+            if (!item.EndDate.HasValue)
+                return false;
+
+            var today = now.Date;
+            var endDay = item.EndDate.Value.Date;
+
+            var shouldStart = item.Status == AuditStatusType.Confirmed
+                && item.StartDate.HasValue
+                && item.StartDate.Value <= now
+                && endDay >= today;
+
+            var shouldFinish = (item.Status == AuditStatusType.Confirmed
+                    || item.Status == AuditStatusType.InProcess)
+                && endDay < today;
+
+            return shouldStart || shouldFinish;
+        } // IsPendingStatusChange
+
+        // Los logs llevan la fecha simulada (inicio 00:00:00, fin 23:59:59);
+        // Updated conserva la hora real del cambio.
+        private void SyncStatus(List<Audit> pending, DateTime now)
+        {
             if (pending.Count == 0)
                 return;
 
-            using (var noteRepository = new BaseRepository<Note>())
-            {
-                foreach (var item in pending)
-                {
-                    item.Status = item.EndDate.Value < now.Date
-                        ? AuditStatusType.Finished
-                        : AuditStatusType.InProcess;
+            var histories = new List<AuditStatusHistory>();
+            var notes = new List<Note>();
 
-                    noteRepository.Add(new Note
-                    {
-                        ID = Guid.NewGuid(),
-                        OwnerID = item.ID,
-                        Text = $"Status changed to {item.Status.ToString().ToUpper()}",
-                        UpdatedUser = "system",
-                        Created = now,
-                        Updated = now
-                    });
+            foreach (var item in pending)
+            {
+                var oldStatus = item.Status;
+                var endDay = item.EndDate.Value.Date;
+                var startDay = item.StartDate?.Date ?? endDay;   // StartDate es nullable en BDD
+                var finished = endDay < now.Date;
+
+                var finalStatus = finished ? AuditStatusType.Finished : AuditStatusType.InProcess;
+                var finalDate = finished ? endDay.AddDays(1).AddSeconds(-1) : startDay;
+
+                var from = oldStatus;
+
+                // Paso intermedio omitido: nunca se sincronizó mientras estuvo en proceso
+                if (oldStatus == AuditStatusType.Confirmed && finished)
+                {
+                    AddStatusLog(histories, notes, item.ID, from, AuditStatusType.InProcess, startDay, now);
+                    from = AuditStatusType.InProcess;
                 }
 
-                noteRepository.SaveChanges();
+                AddStatusLog(histories, notes, item.ID, from, finalStatus, finalDate, now);
+
+                item.Status = finalStatus;
+                item.StatusChangedDate = finalDate;
+                item.Updated = now;
+                item.UpdatedUser = "system";
+            }
+
+            try
+            {
+                _repository.AddStatusChangeLogs(histories, notes);
                 _repository.SaveChanges();
             }
-        } // SyncStatusByDate
+            catch (DbUpdateConcurrencyException)
+            {
+                // Otra petición ya sincronizó estos Audits; su transacción hizo el trabajo.
+            }
+        } // SyncStatus
+
+        private static void AddStatusLog(
+            List<AuditStatusHistory> histories,
+            List<Note> notes,
+            Guid auditID,
+            AuditStatusType oldStatus,
+            AuditStatusType newStatus,
+            DateTime changeDate,
+            DateTime now)
+        {
+            var text = $"Status changed to {newStatus.ToString().ToUpper()}";
+
+            histories.Add(new AuditStatusHistory
+            {
+                ID = Guid.NewGuid(),
+                AuditID = auditID,
+                OldStatus = oldStatus,
+                NewStatus = newStatus,
+                ChangedBy = "system",
+                Comments = text,
+                Status = StatusType.Active,
+                UpdatedUser = "system",
+                Created = changeDate,
+                Updated = now
+            });
+
+            notes.Add(new Note
+            {
+                ID = Guid.NewGuid(),
+                OwnerID = auditID,
+                Text = text,
+                Status = StatusType.Active,
+                UpdatedUser = "system",
+                Created = changeDate,
+                Updated = now
+            });
+        } // AddStatusLog
 
         #endregion
     }

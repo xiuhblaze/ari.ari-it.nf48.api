@@ -23,5 +23,14 @@ namespace Arysoft.ARI.NF48.Api.Mappings
             };
         } //ToSummary
 
+        public static AuditAuditor ToAuditAuditor(this AuditAuditorDeleteDto itemDto)
+        {
+            return new AuditAuditor
+            {
+                ID = itemDto.ID,
+                UpdatedUser = itemDto.UpdatedUser
+            };
+        } // ToAuditAuditor
+
     } // AuditAuditorMapper
 }

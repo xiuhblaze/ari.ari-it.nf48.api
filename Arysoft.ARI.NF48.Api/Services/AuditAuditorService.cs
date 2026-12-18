@@ -248,21 +248,6 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             _repository.Delete(foundItem); // Eliminación directa, sin cambiar el status a Deleted, ya que el registro no se ha confirmado todavía y no se requiere mantener un historial de auditor asignado a la auditoria
 
-            //if (foundItem.Status == StatusType.Deleted)
-            //{
-            //    _repository.Delete(foundItem);
-            //}
-            //else
-            //{
-            //    foundItem.Status = foundItem.Status == StatusType.Active
-            //        ? StatusType.Inactive
-            //        : StatusType.Deleted;
-            //    foundItem.Updated = DateTime.UtcNow;
-            //    foundItem.UpdatedUser = item.UpdatedUser;
-
-            //    _repository.Update(foundItem);
-            //}
-
             try
             {
                 await _repository.SaveChangesAsync();

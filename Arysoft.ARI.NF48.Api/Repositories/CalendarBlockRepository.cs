@@ -17,7 +17,7 @@ namespace Arysoft.ARI.NF48.Api.Repositories
         )
         {
             var start = new DateTime(startDate.Year, startDate.Month, startDate.Day, 0, 0, 0);
-            var end = new DateTime(endDate.Year, endDate.Month, endDate.Day, 11, 59, 59);
+            var end = endDate.AddDays(1).AddSeconds(-1); // new DateTime(endDate.Year, endDate.Month, endDate.Day, 11, 59, 59);
             var items = _model
                 .Where(i => (i.OwnerID == ownerID || i.OwnerID == null)
                     && (i.StartDate <= end && i.EndDate >= start)
@@ -33,7 +33,7 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             DateTime endDate)
         {
             var start = new DateTime(startDate.Year, startDate.Month, startDate.Day, 0, 0, 0);
-            var end = new DateTime(endDate.Year, endDate.Month, endDate.Day, 11, 59, 59);
+            var end = endDate.AddDays(1).AddSeconds(-1); // new DateTime(endDate.Year, endDate.Month, endDate.Day, 11, 59, 59);
             var items = _model
                 .Where(i => (i.OwnerID == ownerID || i.OwnerID == null)
                     && (i.StartDate <= end && i.EndDate >= start)

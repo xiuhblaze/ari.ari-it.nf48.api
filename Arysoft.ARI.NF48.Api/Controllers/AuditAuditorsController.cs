@@ -96,15 +96,15 @@ namespace Arysoft.ARI.NF48.Api.Controllers
 
         [HttpDelete]
         [ResponseType(typeof(ApiResponse<bool>))]
-        public async Task<IHttpActionResult> DeleteAuditAuditor(Guid id, [FromBody] AuditAuditorDeleteDto itemDelDto)
+        public async Task<IHttpActionResult> DeleteAuditAuditor(Guid id, [FromBody] AuditAuditorDeleteDto itemDto)
         {
             if (!ModelState.IsValid)
                 throw new BusinessException(Strings.GetModelStateErrors(ModelState));
 
-            if (id != itemDelDto.ID)
+            if (id != itemDto.ID)
                 throw new BusinessException("ID mismatch");
 
-            var item = AuditAuditorMapping.ItemDeleteDtoToAuditAuditor(itemDelDto);
+            var item = itemDto.ToAuditAuditor();
             await _service.DeleteAsync(item);
             var response = new ApiResponse<bool>(true);
 
