@@ -5,6 +5,7 @@ using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.QueryFilters;
 using Arysoft.ARI.NF48.Api.Repositories;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -89,6 +90,24 @@ namespace Arysoft.ARI.NF48.Api.Services
         {
             return await _repository.GetAsync(id);
         } // GetAsync
+
+        public async Task<List<OrganizationStandard>> GetOrganizationStandardsForAuditStandardsAsync(IEnumerable<AuditStandard> auditStandards)
+        {
+            if (auditStandards == null)
+                return new List<OrganizationStandard>();
+
+            var ids = auditStandards
+                .Select(aus => (Guid?)aus.AuditCycle.OrganizationID)
+                .ToList();
+
+            if (ids.Count == 0)
+                return new List<OrganizationStandard>();
+
+            using (var _organizationStandardRepository = new OrganizationStandardRepository())
+            {
+                return await _organizationStandardRepository.GetByOrganizationIDAsync(ids);
+            }
+        } // GetOrganizationStandardsForAuditStandardsAsync
 
         public async Task<AuditStandard> AddAsync(AuditStandard item)
         {
@@ -177,6 +196,11 @@ namespace Arysoft.ARI.NF48.Api.Services
             if (foundItem.Status == StatusType.Deleted)
             {
                 // - Validar si hay documentos asociados con la auditoria y el standard (AuditDocuments)
+                if (foundItem.AuditAuditors.Any())
+                    throw new BusinessException("There are auditors associated with the standard; first, remove that association.");
+
+                if (foundItem.AuditDocuments.Any())
+                    throw new BusinessException("There are documents associated with the standard; first, remove that association.");
 
                 _repository.Delete(foundItem);
             }
@@ -187,8 +211,6 @@ namespace Arysoft.ARI.NF48.Api.Services
                     : StatusType.Deleted;
                 foundItem.Updated = DateTime.UtcNow;
                 foundItem.UpdatedUser = item.UpdatedUser;
-
-                _repository.Update(foundItem);
             }
 
             try

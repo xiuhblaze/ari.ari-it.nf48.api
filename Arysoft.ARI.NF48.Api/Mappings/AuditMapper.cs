@@ -3,6 +3,7 @@ using Arysoft.ARI.NF48.Api.Models;
 using Arysoft.ARI.NF48.Api.Models.DTOs;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 
 namespace Arysoft.ARI.NF48.Api.Mappings
 {
@@ -88,23 +89,23 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                     ? item.AuditAuditors.Select(x =>
                     {
                         var standardNames = x.AuditStandards
-                            .Where(ads => ads.Status == StatusType.Active)
+                            .Where(ads => ads.Status >= StatusType.Active && ads.Status <= StatusType.Inactive)
                             .Select(ads => ads.Standard?.Name ?? string.Empty)
                             .ToList();
                         return x.ToSummary(standardNames ?? new List<string>());
                     }).ToList()
                     : new List<AuditAuditorSummaryDto>(),
                 Standards = item.AuditStandards != null
-                    ? item.AuditStandards.Select(x =>
-                    {
-                        var organizationStandard = organizationStandards
-                            .Where(os => os.StandardID == x.StandardID)
-                            .FirstOrDefault();
-                        return x.ToSummaryDto(organizationStandard.Status);
-                    }).ToList()
+                    ? item.AuditStandards
+                        .Where(i => i.Status >= StatusType.Active && i.Status <= StatusType.Inactive)
+                        .Select(x =>
+                        {
+                            var organizationStandard = organizationStandards
+                                .Where(os => os.StandardID == x.StandardID)
+                                .FirstOrDefault();
+                            return x.ToSummaryDto(organizationStandard?.Status ?? StatusType.Nothing);
+                        }).ToList()
                     : new List<AuditStandardSummaryDto>(),
-                //Standards = item.AuditStandards?
-                //    .Select(i => i.ToSummaryDto()).ToList(),
                 SitesCount = item.Sites != null
                     ? item.Sites.Where(s =>
                         s.Status != StatusType.Nothing
@@ -156,7 +157,7 @@ namespace Arysoft.ARI.NF48.Api.Mappings
                         var organizationStandard = organizationStandards
                             .Where(os => os.StandardID == x.StandardID)
                             .FirstOrDefault();
-                        return x.ToListDto(organizationStandard.Status);
+                        return x.ToListDto(organizationStandard?.Status ?? StatusType.Nothing);
                     }).ToList()
                     : null,
                 StatusHistory = item.AuditStatusHistories?

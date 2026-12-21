@@ -397,6 +397,7 @@
     <Compile Include="Mappings\AuditAuditorMapper.cs" />
     <Compile Include="Mappings\AuditAuditorMapping.cs" />
     <Compile Include="Mappings\AuditCycleDocumentMapping.cs" />
+    <Compile Include="Mappings\AuditCycleMapper.cs" />
     <Compile Include="Mappings\AuditCycleMapping.cs" />
     <Compile Include="Mappings\AuditDocumentMapper.cs" />
     <Compile Include="Mappings\AuditDocumentMapping.cs" />

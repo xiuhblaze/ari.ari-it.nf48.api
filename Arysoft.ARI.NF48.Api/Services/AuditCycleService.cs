@@ -114,6 +114,25 @@ namespace Arysoft.ARI.NF48.Api.Services
             return await _repository.GetAsync(id);
         } // GetAsync
 
+        public async Task<List<OrganizationStandard>> GetOrganizationStandardsForAuditCyclesAsync(IEnumerable<AuditCycle> auditCycles)
+        {
+            if (auditCycles == null)
+                return new List<OrganizationStandard>();
+
+            var ids = auditCycles
+                .Select(ac => (Guid?)ac.OrganizationID)
+                .Distinct()
+                .ToList(); // List<Guid?>
+
+            if (ids.Count == 0)
+                return new List<OrganizationStandard>();
+
+            using (var organizationStandardRepository = new OrganizationStandardRepository())
+            {
+                return await organizationStandardRepository.GetByOrganizationIDAsync(ids);
+            }
+        } // GetOrganizationStandardsForAuditCyclesAsync
+
         public async Task<AuditCycle> AddAsync(AuditCycle item)
         { 
             var _organizationRepository = new OrganizationRepository();

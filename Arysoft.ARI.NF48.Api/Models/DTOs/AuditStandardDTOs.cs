@@ -121,7 +121,9 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         // RELATIONS
 
-        public AuditCycleItemListDto AuditCycle { get; set; }
+        public StatusType OrganizationStandardStatus { get; set; }
+
+        public AuditCycleSummaryDto AuditCycle { get; set; }
 
         public AuditSummaryDto Audit { get; set; }
 

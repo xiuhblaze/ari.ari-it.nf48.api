@@ -334,12 +334,21 @@ namespace Arysoft.ARI.NF48.Api.Services
 
         public async Task<List<OrganizationStandard>> GetOrganizationStandardsForAuditsAsync(IEnumerable<Audit> audits)
         {
-            var ids = audits.Select(a => a.OrganizationID)
+            if (audits == null)
+                return new List<OrganizationStandard>();
+
+            var ids = audits
+                .Select(a => a.OrganizationID)
                 .Distinct()
                 .ToList();
-            var _organizationStandardRepository = new OrganizationStandardRepository();
 
-            return await _organizationStandardRepository.GetByOrganizationIDAsync(ids);
+            if (ids.Count == 0)
+                return new List<OrganizationStandard>();
+
+            using (var _organizationStandardRepository = new OrganizationStandardRepository())
+            {
+                return await _organizationStandardRepository.GetByOrganizationIDAsync(ids);
+            }
         } // GetOrganizationStandardsForAuditsAsync
 
         public async Task<Audit> AddAsync(Audit item)

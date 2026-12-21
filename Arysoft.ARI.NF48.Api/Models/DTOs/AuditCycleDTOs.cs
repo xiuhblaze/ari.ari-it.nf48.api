@@ -21,6 +21,38 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
         public StatusType Status { get; set; }
     } // AuditCycleSummaryDto
 
+    public class AuditCycleListDto
+    {
+        public Guid ID { get; set; }
+
+        public Guid OrganizationID { get; set; }
+
+        public Guid? StandardID { get; set; }
+
+        public string Name { get; set; }
+
+        public AuditCycleType? CycleType { get; set; }
+
+        public AuditStepType? InitialStep { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public StatusType Status { get; set; }
+
+        // Relations
+
+        public string OrganizationName { get; set; }
+
+        public StatusType? OrganizationStandardStatus { get; set; }
+
+        public string StandardName { get; set; }
+
+        public StatusType? StandardStatus { get; set; }
+    }
+
+    [Obsolete("Sustituir por AuditCycleListDto", false)]
     public class AuditCycleItemListDto
     {
         public Guid ID { get; set; }
@@ -61,6 +93,37 @@ namespace Arysoft.ARI.NF48.Api.Models.DTOs
 
         public int AuditCycleDocumentsCount { get; set; } 
     } // AuditCycleItemListDto
+
+    public class AuditCycleDetailDto
+    {
+        public Guid ID { get; set; }
+
+        public Guid OrganizationID { get; set; }
+
+        public Guid? StandardID { get; set; }
+
+        public string Name { get; set; }
+
+        public AuditCycleType? CycleType { get; set; }
+
+        public AuditStepType? InitialStep { get; set; }
+
+        public DateTime? StartDate { get; set; }
+
+        public DateTime? EndDate { get; set; }
+
+        public AuditCyclePeriodicityType? Periodicity { get; set; }
+
+        public string ExtraInfo { get; set; }
+
+        public StatusType Status { get; set; }
+
+        public DateTime Created { get; set; }
+
+        public DateTime Updated { get; set; }
+
+        public string UpdatedUser { get; set; }
+    } // AuditCycleDetailDto
 
     public class AuditCycleItemDetailDto
     {
