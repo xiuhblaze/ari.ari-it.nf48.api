@@ -5,19 +5,6 @@ namespace Arysoft.ARI.NF48.Api.Mappings
 {
     public static class CalendarBlockMapper
     {
-        //public static async Task<IEnumerable<CalendarBlockListDto>> CalendarBlockToListAsync(IEnumerable<CalendarBlock> items)
-        //{
-        //    var itemsDto = new List<CalendarBlockListDto>();
-
-        //    foreach (var item in items)
-        //    {
-        //        itemsDto.Add(await CalendarBlockToItemListDtoAsync(item));
-        //    }
-
-        //    return itemsDto;
-        //} // CalendarBlockToListAsync
-        // usar: calendarBlock.Select(x => x.ToListDto())
-
         public static CalendarBlockListDto ToListDto(this CalendarBlock item, string ownerName)
         {   
             return new CalendarBlockListDto

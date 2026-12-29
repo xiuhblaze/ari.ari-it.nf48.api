@@ -116,8 +116,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             if (item.AuditID == null || item.AuditID == Guid.Empty)
                 throw new BusinessException("Must first assign an audit");
 
-            // - Solo en los status de la auditoria de: [Nothing, Sheduled,
-            //   Confirmed] se pueden agregar standards
+            // - Solo en los status de la auditoria de: [Nothing y Sheduled] se pueden agregar standards
 
             // Assigning values
 
@@ -268,20 +267,6 @@ namespace Arysoft.ARI.NF48.Api.Services
                 // - Validar que el step no sea null
                 if (!item.Step.HasValue || item.Step == AuditStepType.Nothing)
                     throw new BusinessException("The audit step must be assigned");
-
-                // - Validar que el step no esté en otra auditoria del mismo ciclo
-                //   ACTUALIZACION 20260112: Deshabilitado pues puede ser un mismo evento de 
-                //                           auditoria pero para diferente sitio y es
-                //                           considerado válido. -xBlaze
-                //if (await _repository.IsStepInAuditCycleAsync(
-                //    foundAuditCycle.ID,
-                //    item.Step.Value,
-                //    foundItem.ID)
-                //)
-                //    throw new BusinessException("The audit step is already assigned to another audit in the same audit cycle");
-                // - xBlaze: Esta validación va a ser mejor hacerla cuando
-                //           se intenten guardar los cambios en la Auditoría,
-                //           pues ahí se tiene el contexto completo.
 
                 // - Validar que el step sea valido para el tipo de ciclo de auditoria
                 AuditStepType stepValue = item.Step.Value;

@@ -181,6 +181,7 @@ namespace Arysoft.ARI.NF48.Api.Services
 
             // Assigning values
             item.ID = Guid.NewGuid();
+            item.AllowOverride = false;
             item.Status = StatusType.Nothing;
             item.Created = DateTime.UtcNow;
             item.Updated = DateTime.UtcNow;
