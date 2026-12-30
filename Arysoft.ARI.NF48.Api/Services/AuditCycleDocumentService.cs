@@ -121,8 +121,6 @@ namespace Arysoft.ARI.NF48.Api.Services
         {
             // Validations
 
-            //if (item.AuditCycleID == Guid.Empty)
-            //    throw new BusinessException("Audit cycle is required");
             if (item.OrganizationID == Guid.Empty)
                 throw new BusinessException("Organization is required");
 
@@ -139,7 +137,7 @@ namespace Arysoft.ARI.NF48.Api.Services
             {
                 await _repository.DeleteTmpByUserAsync(item.UpdatedUser);
                 _repository.Add(item);
-                await _repository.SaveChangesAsync(); // Async para esperar aquí a ver si sucede un error
+                await _repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {

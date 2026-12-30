@@ -21,29 +21,29 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.ActivitiesScope)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.ProcessServicesDescription)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.LegalRequirements)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.CriticalComplaintComments)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.AutomationLevelJustification)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             // ISO 9K
 
             modelBuilder.Entity<AppForm>()
                 .Property(m => m.DesignResponsibilityJustify)
-                .HasMaxLength(1000);
+                .HasMaxLength(2000);
 
             // ISO 14K
 

@@ -15,11 +15,11 @@ namespace Arysoft.ARI.NF48.Api.Repositories
             foreach(var item in await _model
                 .Where(m =>
                     m.UpdatedUser.ToUpper() == username.ToUpper().Trim()
-                    && m.Status == StatusType.Nothing
-                ).ToListAsync())
+                    && m.Status == StatusType.Nothing)
+                .ToListAsync())
             {
                 _context.Database.ExecuteSqlCommand( // Para borrar en cascada la tabla intermedia
-                    "DELETE FROM AuditCycleDocumentsStandards WHERE AuditCycleDocumentID = {0}", item.ID);
+                    "DELETE FROM AuditCyclesDocuments WHERE AuditCycleDocumentID = {0}", item.ID);
 
                 _model.Remove(item);
             }

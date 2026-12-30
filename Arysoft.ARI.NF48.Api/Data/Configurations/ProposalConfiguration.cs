@@ -21,15 +21,15 @@ namespace Arysoft.ARI.NF48.Api.Data.Configurations
 
             modelBuilder.Entity<Proposal>()
                 .Property(m => m.SignerName)
-                .HasMaxLength(150);
+                .HasMaxLength(300);
 
             modelBuilder.Entity<Proposal>()
                 .Property(m => m.SignerPosition)
-                .HasMaxLength(100);
+                .HasMaxLength(200);
 
             modelBuilder.Entity<Proposal>()
                 .Property(m => m.SignedFilename)
-                .HasMaxLength(250);
+                .HasMaxLength(500);
 
             modelBuilder.Entity<Proposal>()
                 .Property(m => m.ExchangeRate)

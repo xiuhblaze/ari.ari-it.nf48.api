@@ -165,6 +165,7 @@ namespace Arysoft.ARI.NF48.Api.Services
                 await _repository.DeleteTmpByUserAsync(item.UpdatedUser);
                 _repository.Add(item);
                 await _repository.SaveChangesAsync();
+                await _repository.LoadReferenceAsync(item, adc => adc.Standard);
             }
             catch (Exception ex)
             {
